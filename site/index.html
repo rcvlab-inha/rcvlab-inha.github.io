@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore robotics and computer vision research, publications, lab news, and student opportunities at Inha University’s RCV Lab.">
+<meta name="theme-color" content="#df6725">
+<title>RCV Lab · Inha University</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="github" viewBox="0 0 16 16" stroke="none" fill="currentColor"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="15" rx="2"/><path d="M3 7v12q0 2 2 2h12M6 14l5-5 5 5 3-3 2 2"/><circle cx="16" cy="7" r="1"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="searchicon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9l-6-6v6h6m-10 4h6m-6 4h4"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+  <div class="wrap head">
+    <a href="#home" class="brand" aria-label="RCV Lab home"><span class="mark"><img src="assets/mark.png" alt=""></span>RCV Lab</a>
+    <button type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <details id="people" hidden><summary>People <svg><use href="#down"/></svg></summary>
+        <div class="pop">
+          <a hidden data-site-link="members" target="_blank" rel="noopener noreferrer">Members <svg><use href="#out"/></svg></a>
+          <a hidden data-site-link="alumni" target="_blank" rel="noopener noreferrer">Alumni <svg><use href="#out"/></svg></a>
+        </div>
+      </details>
+      <a href="#research" data-nav="research">Research</a>
+      <a href="#publications" data-nav="publications">Publications</a>
+      <a hidden data-site-link="projects" target="_blank" rel="noopener noreferrer">Projects <svg><use href="#out"/></svg></a>
+      <a href="#news" data-nav="news">News</a>
+      <a href="#album" data-nav="album">Album</a>
+      <a class="github" href="https://github.com/rcvlab-inha/" target="_blank" rel="noopener noreferrer" aria-label="RCV Lab on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      <a class="join" href="#join" data-nav="join">Join Us</a>
+    </nav>
+  </div>
+</header>
+<main tabindex="-1" id="main">
+  <div id="landing">
+    <section id="home" class="hero">
+      <canvas id="lidar" aria-hidden="true"></canvas>
+      <div class="wrap hero-in">
+        <div class="copy">
+          <div class="institution"><span></span> INHA UNIVERSITY</div>
+          <h1>RCV Lab</h1>
+          <p class="full-name">Robotics and Computer Vision</p>
+          <p class="mission">We study how robots perceive their surroundings<br class="wide"> and navigate the world.</p>
+          <div class="actions"><a href="#publications" class="primary">Publications <svg><use href="#arrow"/></svg></a><a href="#research">Our Research <svg><use href="#down"/></svg></a></div>
+        </div>
+        <div class="art">
+          <div class="orbit" aria-hidden="true"></div>
+          <button id="monkey" type="button" aria-label="Say hello to the RCV monkey" title="Say hello!"><img alt="The RCV monkey holding a miniature autonomous rover" src="assets/monkey.png"></button>
+          <span aria-live="polite" id="hello"></span>
+        </div>
+      </div>
+    </section>
+    <section class="wrap recent" id="latest-research">
+      <div class="section-title"><h2>Recent Research</h2><a class="quiet" href="#publications">All publications <svg><use href="#arrow"/></svg></a></div>
+      <div id="cards"></div>
+    </section>
+    <section id="latest-news" class="wrap" hidden>
+      <div class="section-title"><h2>Latest News</h2><a class="quiet" href="#news">All news <svg><use href="#arrow"/></svg></a></div>
+      <div id="headlines"></div>
+    </section>
+    <section class="topics" id="research">
+      <div class="wrap">
+        <div class="section-title"><h2>Research Areas</h2><a hidden class="quiet" data-site-link="projects" target="_blank" rel="noopener noreferrer">Projects <svg><use href="#out"/></svg></a></div>
+        <div class="areas">
+          <article><h3>3D Perception</h3><p>How can a robot combine camera images and LiDAR scans to recover the geometry of its surroundings?</p><a href="#publications?q=point%20cloud">Point cloud papers <svg><use href="#arrow"/></svg></a></article>
+          <article><h3>Robot Navigation</h3><p>How can a robot learn which paths are safe to follow on unfamiliar terrain?</p><a href="#publications?q=traversability">Traversability papers <svg><use href="#arrow"/></svg></a></article>
+          <article><h3>Computer Vision</h3><p>How can cameras preserve useful visual information as the light and weather change?</p><a href="#publications?q=camera">Camera papers <svg><use href="#arrow"/></svg></a></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap visit">
+      <div><h2>Join Us</h2><p>Interested in robotics and computer vision at Inha University?</p></div>
+      <a class="action" href="#join">How to apply <svg><use href="#arrow"/></svg></a>
+    </section>
+  </div>
+  <section id="news" hidden>
+    <div class="page-title"><div class="wrap"><h1>News</h1></div></div>
+    <div id="bulletins" class="wrap page-content"></div>
+  </section>
+  <section id="album" hidden>
+    <div class="page-title"><div class="wrap"><h1>Album</h1></div></div>
+    <div id="gallery" class="wrap page-content"></div>
+  </section>
+  <section id="join" hidden>
+    <div class="page-title"><div class="wrap"><h1>Join Us</h1></div></div>
+    <div class="wrap join-content page-content">
+      <div>
+        <div id="recruitment"></div>
+        <a class="action" href="mailto:iwshim@inha.ac.kr"><svg><use href="#mail"/></svg>Email the lab</a>
+      </div>
+      <aside>
+        <div class="contact">
+          <h2>Contact</h2>
+          <a class="quiet" href="mailto:iwshim@inha.ac.kr">iwshim [at] inha.ac.kr <svg><use href="#out"/></svg></a>
+          <address>21999, #310/#322, INHA UNIVERSITY,<br>36, Gaetbeol-ro, Yeonsu-gu, Incheon,<br>Republic of Korea</address>
+        </div>
+        <div class="team"><h2>Student Teams</h2>
+          <a hidden data-site-link="formula" target="_blank" rel="noopener noreferrer">RCV Formula <svg><use href="#out"/></svg></a>
+          <a href="https://inha-united.github.io/Home2026/#about" target="_blank" rel="noopener noreferrer">Inha United atHome <svg><use href="#out"/></svg></a>
+          <span>Inha United Soccer</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="publications" hidden>
+    <div class="page-title"><div class="wrap"><h1>Publications</h1></div></div>
+    <div class="wrap catalog">
+      <div class="filter-panel">
+        <div class="filter-line"><span>Type</span><div id="types" role="group" aria-label="Filter by publication type"></div></div>
+        <div class="filter-line"><span>Year</span><div id="years" role="group" aria-label="Filter by year"></div></div>
+      </div>
+      <div class="toolbar">
+        <label class="search"><svg><use href="#searchicon"/></svg><input id="q" type="search" aria-label="Search papers" placeholder="Title, author or venue" autocomplete="off"></label>
+        <div class="summary"><span id="total" role="status"></span><button class="clear" id="clear">Reset</button></div>
+      </div>
+      <div id="results"></div>
+    </div>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="photo-title">
+  <div class="viewer-tools">
+    <span id="photo-status" aria-live="polite"></span>
+    <button type="button" id="close-photo" aria-label="Close photo" autofocus><svg><use href="#close"/></svg></button>
+  </div>
+  <figure>
+    <img id="photo" alt="">
+    <figcaption><b id="photo-title"></b><span id="photo-caption"></span></figcaption>
+  </figure>
+  <button type="button" id="prev-photo" aria-label="Previous photo"><svg><use href="#arrow"/></svg></button>
+  <button type="button" id="next-photo" aria-label="Next photo"><svg><use href="#arrow"/></svg></button>
+</dialog>
+<footer>
+  <div class="wrap foot"><div><b>Robotics and Computer Vision Lab</b><p>Inha University · Incheon, Republic of Korea</p></div>
+  <div><a class="github" href="https://github.com/rcvlab-inha/" target="_blank" rel="noopener noreferrer" aria-label="RCV Lab on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+  <a hidden data-site-link="home" target="_blank" rel="noopener noreferrer">Notion <svg><use href="#out"/></svg></a>
+  <a href="#join">Contact</a>
+  <a href="#top" id="to-top">Back to top ↑</a></div></div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script id="github-mark-license" type="text/plain">
+GitHub mark from Primer Octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</script>
+</body>
+</html>

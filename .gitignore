@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+dist/
+.env
+.env.*
+.cache/
+*.zip
+.DS_Store
