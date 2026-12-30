@@ -27,12 +27,11 @@ jobs:
         run: |
           node --check site/app.js
           node --check site/data.js
-          python3 -m unittest discover -s tests -v
       - name: Prepare image processing for approved Notion uploads
-        if: vars.NOTION_SYNC == 'true'
         run: |
           python3.12 -m venv "$RUNNER_TEMP/rcv-python"
           "$RUNNER_TEMP/rcv-python/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r scripts/requirements.txt
+          "$RUNNER_TEMP/rcv-python/bin/python" -m unittest discover -s tests -v
       - name: Use the reviewed public snapshot
         if: vars.NOTION_SYNC != 'true'
         run: python3 scripts/publish.py
