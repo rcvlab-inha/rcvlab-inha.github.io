@@ -173,10 +173,11 @@
 <dialog id="viewer" aria-labelledby="photo-title">
   <div class="viewer-tools">
     <span id="photo-status" aria-live="polite"></span>
+    <button type="button" id="zoom-photo" aria-controls="photo-stage" aria-pressed="false" aria-label="Zoom figure" title="Zoom figure" hidden><svg><use href="#searchicon"/></svg></button>
     <button type="button" id="close-photo" aria-label="Close photo" autofocus><svg><use href="#close"/></svg></button>
   </div>
   <figure>
-    <img id="photo" alt="">
+    <div id="photo-stage"><img id="photo" alt=""></div>
     <figcaption><b id="photo-title"></b><span id="photo-caption"></span></figcaption>
   </figure>
   <button type="button" id="prev-photo" aria-label="Previous photo"><svg><use href="#arrow"/></svg></button>

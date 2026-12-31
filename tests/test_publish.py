@@ -13,6 +13,8 @@ class StaticSiteTests(unittest.TestCase):
         self.site, self.dist = Path(temp.name) / "site", Path(temp.name) / "dist"
         (self.site / "assets").mkdir(parents=True)
         (self.site / "assets/face.jpg").write_bytes(b"fixture")
+        (self.site / "assets/papers").mkdir()
+        (self.site / "assets/papers/figure.png").write_bytes(b"figure fixture")
         (self.site / "app.js").touch()
         (self.site / "style.css").write_text("img { background:url('assets/face.jpg') }")
         page = '<link href="style.css"><a href="#publications?q=robot">Papers</a>'
@@ -22,7 +24,9 @@ class StaticSiteTests(unittest.TestCase):
         (self.site / "directory.js").write_text(
             'const directory = {"members":[{"name":"Test","group":"Faculty","photo":"assets/face.jpg"}],'
             '"alumni":[],"projects":[]};')
-        self.set_papers([{"title":"A paper","links":{"Paper":"https://doi.org/123"}}])
+        self.paper = {"title": "A paper", "links": {"Paper": "https://doi.org/123"},
+                      "image": "assets/papers/figure.png", "alt": "Measured and estimated robot paths"}
+        self.set_papers([self.paper])
 
     def set_papers(self, papers):
         (self.site / "data.js").write_text("const publications = " + json.dumps(papers)
@@ -35,11 +39,42 @@ class StaticSiteTests(unittest.TestCase):
         publish.build(self.site, self.dist)
         files = {str(p.relative_to(self.dist)) for p in self.dist.rglob("*") if p.is_file()}
         self.assertEqual(files, {".nojekyll","directory.js","data.js","app.js","index.html",
-                                 "style.css","assets/face.jpg"})
+                                 "style.css","assets/face.jpg","assets/papers/figure.png"})
 
     def test_missing_image(self):
         (self.site / "assets/face.jpg").unlink()
         with self.assertRaises(ValueError):
+            publish.build(self.site, self.dist)
+
+    def test_publication_image(self):
+        (self.site / "assets/paper.pdf").write_bytes(b"pdf fixture")
+        (self.site / "assets/empty.png").touch()
+        for image in (None, "", [], "app.js", "assets/paper.pdf", "assets/empty.png",
+                      "assets/missing.jpg", "https://example.org/remote.jpg"):
+            with self.subTest(image=image), self.assertRaisesRegex(ValueError, "image"):
+                self.set_papers([self.paper, {**self.paper, "title": "Another paper", "image": image}])
+                publish.build(self.site, self.dist)
+        with self.assertRaisesRegex(ValueError, "image"):
+            self.set_papers([{"title": "Missing image", "alt": "Measured robot paths"}])
+            publish.build(self.site, self.dist)
+
+    def test_optional_preview(self):
+        for path in ("assets/papers/missing.webp", "https://example.org/image.png", "app.js"):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "image"):
+                self.set_papers([{**self.paper, "preview":path}])
+                publish.build(self.site, self.dist)
+        (self.site / "assets/papers/thumb.webp").write_bytes(b"preview fixture")
+        self.set_papers([{**self.paper, "preview":"assets/papers/thumb.webp"}])
+        publish.build(self.site, self.dist)
+        self.assertTrue((self.dist / "assets/papers/thumb.webp").is_file())
+
+    def test_publication_alt_text(self):
+        for alt in (None, 42, "", "   ", "-", "figure.png", self.paper["image"]):
+            with self.subTest(alt=alt), self.assertRaisesRegex(ValueError, "alt text"):
+                self.set_papers([{**self.paper, "alt": alt}])
+                publish.build(self.site, self.dist)
+        with self.assertRaisesRegex(ValueError, "alt text"):
+            self.set_papers([{"title": "Missing description", "image": self.paper["image"]}])
             publish.build(self.site, self.dist)
 
     def test_directory_entries(self):
@@ -64,7 +99,7 @@ class StaticSiteTests(unittest.TestCase):
             publish.build(self.site, self.dist)
 
     def test_duplicate_papers(self):
-        self.set_papers([{"title":"One paper"},{"title":" one  PAPER "}])
+        self.set_papers([self.paper, {**self.paper, "title": " a  PAPER "}])
         with self.assertRaisesRegex(ValueError, "duplicate"):
             publish.build(self.site, self.dist)
 
@@ -74,7 +109,7 @@ class StaticSiteTests(unittest.TestCase):
                     "javascript:alert(1)", "https://localhost/", "https://127.0.0.1",
                     "https://name:pass@example.org", "//example.org", "../hidden.txt"):
             with self.subTest(url=url), self.assertRaises(ValueError):
-                self.set_papers([{"title":"Example","links":{"Paper":url}}])
+                self.set_papers([{**self.paper, "links": {"Paper": url}}])
                 publish.build(self.site, self.dist)
 
     def test_symlink_never_enters_artifact(self):

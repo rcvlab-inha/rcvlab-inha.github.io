@@ -9,7 +9,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = {"home", "research", "publications", "members", "alumni", "projects", "formula", "news", "album", "join"}
-MEDIA = {".avif", ".gif", ".ico", ".jpeg", ".jpg", ".png", ".svg", ".webp", ".woff2", ".pdf", ".mp4", ".webm"}
+IMAGES = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
+MEDIA = IMAGES | {".ico", ".woff2", ".pdf", ".mp4", ".webm"}
 PRIVATE = re.compile(
     r"notion(?:-static)?\.(?:site|so|com)\b|notion-file-block:|file://|collection://|"
     r"x-amz-|(?:secret_|ntn_|github_pat_|ghp_)[\w-]{12,}|[?&](?:token|signature|access_key)=",
@@ -87,7 +88,7 @@ def check_data(value, files, ids, field=""):
         for item in value:
             check_data(item, files, ids, "" if isinstance(item, dict) else field)
     elif isinstance(value, str) and value:
-        if field in {"photo", "image", "src"} and value not in files:
+        if field in {"photo", "image", "preview", "src"} and value not in files:
             raise ValueError("Missing local image in public data")
         if field in {"url", "href", "link", "links"} or re.match(r"^\w+://|^assets/|^javascript:|^data:", value, re.I):
             check_link(value, files, ids)
@@ -130,6 +131,16 @@ def validate(files):
     titles = {" ".join(paper["title"].casefold().split()) for paper in papers}
     if not titles or "" in titles or len(titles) != len(papers):
         raise ValueError("Missing or duplicate publication titles")
+    for paper in papers:
+        image = paper.get("image")
+        for asset in (image, paper.get("preview", image)):
+            if (not isinstance(asset, str) or not asset.startswith("assets/") or asset not in files
+                    or files[asset].suffix.lower() not in IMAGES or not files[asset].stat().st_size):
+                raise ValueError(f"Expected a local publication image for {paper['title']}")
+        alt = paper.get("alt")
+        if (not isinstance(alt, str) or not any(char.isalnum() for char in alt)
+                or alt.strip() in {image, files[image].name}):
+            raise ValueError(f"Describe the publication image in alt text for {paper['title']}")
     for name in ("news", "album", "join"):
         if not isinstance(content[name], list):
             raise ValueError(f"Expected a list of {name} entries")

@@ -38,7 +38,7 @@ $('#latest-research').hidden=!publications.length;
   const url=webLink(p.links?.Project)||webLink(p.links?.Paper)||webLink(p.links?.arXiv);
   const card=url?link(url,'card'):node('a','card');
   if(!url)card.href='#publications?q='+encodeURIComponent(p.title);
-  const picture=node('figure'),src=p.image;
+  const picture=node('figure'),src=p.preview||p.image;
   card.title=p.title;
   if(src){
     const img=node('img');
@@ -61,11 +61,21 @@ function makeFilters(field,items){
   }
 }
 makeFilters('year',years);makeFilters('type',types);
-function paper(p,number){
+function paper(p,number,collection){
   const row=node('article','paper');
+  const figure=node('button','paper-figure'),img=node('img');
+  figure.type='button';
+  figure.setAttribute('aria-label','Enlarge figure for '+p.title);
+  figure.setAttribute('aria-haspopup','dialog');
+  img.alt=p.alt;img.loading='lazy';img.decoding='async';img.src=p.preview||p.image;
+  if(p.preview)img.addEventListener('error',()=>{img.src=p.image},{once:true});
+  figure.append(img,icon('searchicon'));
+  const index=collection.length;
+  collection.push({group:p,image:{src:p.image,alt:p.alt}});
+  figure.addEventListener('click',()=>displayPhoto(index,collection));
   const title=node('h3'),detail=node('div'),links=node('div','linkrow');
   const primary=webLink(p.links?.Paper)||webLink(p.links?.arXiv)||webLink(p.links?.Project);
-  title.append(primary?link(primary,'',p.title):p.title);
+  title.append(node('span','paper-number','['+number+'] '),primary?link(primary,'',p.title):p.title);
   const authors=node('p','authors',p.authors.join(', '));
   for(const [name,url] of Object.entries(p.links||{})){
     if(!webLink(url))continue;
@@ -76,7 +86,7 @@ function paper(p,number){
   }
   detail.append(title,node('p','venue',p.venue),authors);
   if(links.childElementCount)detail.append(links);
-  row.append(node('span','','['+number+']'),detail);return row;
+  row.append(figure,detail);return row;
 }
 function normalize(s){
   return s.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/g,'-').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -101,11 +111,13 @@ function results(save=false){
     });
   });
   const root=$('#results');root.replaceChildren();
+  // The lightbox follows the visible results, including active filters and search.
+  const figures=[];
   const unique=[...new Set(records.map(p=>p.year))];
   for(const yr of unique){
     const group=node('section','papers');
     group.append(node('h2',null,yr));
-    records.filter(p=>p.year===yr).forEach((p,i)=>group.append(paper(p,i+1)));
+    records.filter(p=>p.year===yr).forEach((p,i)=>group.append(paper(p,i+1,figures)));
     root.append(group);
   }
   $('#total').textContent=records.length+' of '+publications.length+' publications';
@@ -200,12 +212,23 @@ const viewer=$('#viewer'),photo=$('#photo'),gallery=$('#gallery');
 const albumFrames=[];
 let frames=albumFrames;
 let currentPhoto=0;
+const zoomPhoto=$('#zoom-photo'),photoStage=$('#photo-stage');
+function setZoom(on){
+  zoomPhoto.setAttribute('aria-pressed',String(on));
+  photoStage.classList.toggle('zoomed',on);
+  photoStage.scrollTo(0,0);
+}
+zoomPhoto.addEventListener('click',()=>setZoom(!photoStage.classList.contains('zoomed')));
 function displayPhoto(index,collection=frames){
   frames=collection;
   const count=frames.length;
   if(!count)return;
   currentPhoto=(index+count)%count;
   const {group,image}=frames[currentPhoto];
+  zoomPhoto.hidden=!group.authors;
+  viewer.classList.toggle('paper-viewer',!zoomPhoto.hidden);
+  setZoom(false);
+  viewer.scrollTop=0;
   photo.src=image.src;photo.alt=image.alt||group.title;
   $('#photo-title').textContent=group.title;
   $('#photo-caption').textContent=image.alt&&image.alt!==group.title?image.alt:'';
@@ -226,7 +249,7 @@ viewer.addEventListener('click',event=>{
   const box=viewer.getBoundingClientRect();
   if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)viewer.close();
 });
-viewer.addEventListener('close',()=>photo.removeAttribute('src'));
+viewer.addEventListener('close',()=>{if(!viewer.open)photo.removeAttribute('src')});
 for(const item of newest(siteContent.album)){
   const photos=(item.images||[]).filter(image=>image.src);
   const more=detailLink(item.url,'Learn more');

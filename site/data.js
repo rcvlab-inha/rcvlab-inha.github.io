@@ -17,7 +17,9 @@ const publications = [
     },
     "image": "assets/mro.png",
     "shortTitle": "Camera–LiDAR Evaluation of Aircraft Inspection Robots",
-    "label": "J. ICROS"
+    "label": "J. ICROS",
+    "preview": "assets/papers/thumbs/mro.webp",
+    "alt": "Camera view of an aircraft hangar with the inspection robot’s projected trajectory and pose error."
   },
   {
     "title": "SyNeT: Synthetic Negatives for Traversability Learning",
@@ -40,7 +42,9 @@ const publications = [
     },
     "image": "assets/synet.jpg",
     "shortTitle": "SyNeT: Synthetic Negatives for Traversability Learning",
-    "label": "IEEE RA-L"
+    "label": "IEEE RA-L",
+    "preview": "assets/papers/thumbs/synet.webp",
+    "alt": "A mobile robot and a synthetic bicycle obstacle alongside a terrain similarity map."
   },
   {
     "title": "Close imitation of expert retouching for black-and-white photography",
@@ -60,7 +64,9 @@ const publications = [
     },
     "image": "assets/retouching.png",
     "shortTitle": "Close Imitation of Expert Retouching for Black-and-White Photography",
-    "label": "CVPR"
+    "label": "CVPR",
+    "preview": "assets/papers/thumbs/retouching.webp",
+    "alt": "Training and inference for expert black-and-white retouching, with examples of different photographic styles."
   },
   {
     "title": "EasyFuse: Easy-to-learn Visible and Infrared Image Fusion Framework based on Unpaired Set",
@@ -75,7 +81,10 @@ const publications = [
     "type": "Journal",
     "links": {
       "Paper": "https://www.sciencedirect.com/science/article/abs/pii/S0167865523002490"
-    }
+    },
+    "image": "assets/papers/easyfuse.png",
+    "preview": "assets/papers/thumbs/easyfuse.webp",
+    "alt": "EasyFuse architecture, paired visible and infrared road scenes for validation, and a fused image showing both a streetlight and a road sign."
   },
   {
     "title": "Learning Off-Road Terrain Traversability with Self-Supervisions Only",
@@ -90,7 +99,10 @@ const publications = [
     "links": {
       "Paper": "https://ieeexplore.ieee.org/abstract/document/10146445",
       "Video": "https://www.youtube.com/watch?v=C7C1OO_NfI8"
-    }
+    },
+    "image": "assets/papers/off-road.png",
+    "preview": "assets/papers/thumbs/off-road.webp",
+    "alt": "Traversable paths highlighted in green on forest trails, snowy roads and nighttime scenes."
   },
   {
     "title": "Self-supervised 3D Traversability Estimation with Proxy Bank Guidance",
@@ -107,7 +119,10 @@ const publications = [
     "type": "Journal",
     "links": {
       "Paper": "https://ieeexplore.ieee.org/abstract/document/10132443"
-    }
+    },
+    "image": "assets/papers/proxy-bank.png",
+    "preview": "assets/papers/thumbs/proxy-bank.webp",
+    "alt": "Four views of a forest point cloud compare segmentation, regression and self-supervised traversability estimates."
   },
   {
     "title": "ScaTE: A Scalable Framework for Self-Supervised Traversability Estimation in Unstructured Environments",
@@ -124,7 +139,10 @@ const publications = [
     "links": {
       "Paper": "https://ieeexplore.ieee.org/abstract/document/10007922",
       "Video": "https://www.youtube.com/watch?v=ytf97BZv2Ig"
-    }
+    },
+    "image": "assets/papers/scate.png",
+    "preview": "assets/papers/thumbs/scate.webp",
+    "alt": "Three simulated vehicles above maps of the terrain each vehicle can traverse."
   },
   {
     "title": "SLiDE: Self-supervised LiDAR De-snowing through Reconstruction Difficulty",
@@ -140,7 +158,10 @@ const publications = [
     "type": "Conference",
     "links": {
       "arXiv": "https://arxiv.org/abs/2208.04043"
-    }
+    },
+    "image": "assets/papers/slide.png",
+    "preview": "assets/papers/thumbs/slide.webp",
+    "alt": "SLiDE removes snow from a LiDAR point cloud using range images and reconstruction difficulty."
   },
   {
     "title": "Parallel Recurrent Module With Inter-Layer Attention for Capturing Long-Range Feature Relationships",
@@ -154,7 +175,10 @@ const publications = [
     "type": "Journal",
     "links": {
       "Paper": "https://ieeexplore.ieee.org/abstract/document/9794708/"
-    }
+    },
+    "image": "assets/papers/inter-layer-attention.png",
+    "preview": "assets/papers/thumbs/inter-layer-attention.webp",
+    "alt": "Network diagram showing how recurrent features and attention connect layers of a convolutional network."
   },
   {
     "title": "Distinctiveness oriented Positional Equilibrium for Point Cloud Registration",
@@ -167,7 +191,10 @@ const publications = [
     "venue": "International Conference on Computer Vision (ICCV)",
     "year": "2021",
     "type": "Conference",
-    "links": {}
+    "links": {},
+    "image": "assets/papers/positional-equilibrium.png",
+    "preview": "assets/papers/thumbs/positional-equilibrium.webp",
+    "alt": "Chair point clouds and correspondence matrices compare five registration methods."
   },
   {
     "title": "Geometry Guided Network for Point Cloud Registration",
@@ -179,7 +206,10 @@ const publications = [
     "venue": "IEEE Robotics and Automation Letters (IROS'21 option)",
     "year": "2021",
     "type": "Journal",
-    "links": {}
+    "links": {},
+    "image": "assets/papers/geometry-guided-network.png",
+    "preview": "assets/papers/thumbs/geometry-guided-network.webp",
+    "alt": "A color scale highlights differences between DCP and G²Net on office chair point clouds."
   },
   {
     "title": "Curriculum Learning for Vehicle Lateral Stability Estimations",
@@ -192,7 +222,10 @@ const publications = [
     "venue": "IEEE ACCESS",
     "year": "2021",
     "type": "Journal",
-    "links": {}
+    "links": {},
+    "image": "assets/papers/lateral-stability.png",
+    "preview": "assets/papers/thumbs/lateral-stability.webp",
+    "alt": "Simulated driving trajectories and a network that estimates vehicle sideslip and roll."
   },
   {
     "title": "Improving Gradient Flow with Unrolled Highway Expectation Maximization",
@@ -204,7 +237,10 @@ const publications = [
     "venue": "Association for the Advancement of Artificial Intelligence (AAAI)",
     "year": "2021",
     "type": "Conference",
-    "links": {}
+    "links": {},
+    "image": "assets/papers/highway-em.png",
+    "preview": "assets/papers/thumbs/highway-em.webp",
+    "alt": "Diagram showing the gradient path through an unrolled expectation maximization step."
   },
   {
     "title": "MEXN: Multi-Stage Extraction Network for Patent Document Classification",
@@ -216,7 +252,10 @@ const publications = [
     "venue": "Applied Sciences",
     "year": "2020",
     "type": "Journal",
-    "links": {}
+    "links": {},
+    "image": "assets/papers/mexn.png",
+    "preview": "assets/papers/thumbs/mexn.webp",
+    "alt": "MEXN processes patent paragraphs through an encoder, a summarizing encoder and a label validation stage."
   },
   {
     "title": "High-fidelity Depth Upsampling using Self-learning Framework",
@@ -230,7 +269,10 @@ const publications = [
     "type": "Journal",
     "links": {
       "Video": "https://youtu.be/JZmLeBsS00U"
-    }
+    },
+    "image": "assets/papers/depth-upsampling.png",
+    "preview": "assets/papers/thumbs/depth-upsampling.webp",
+    "alt": "Confidence maps, depth maps and reconstructed 3D views of indoor scenes."
   },
   {
     "title": "Gradient-based Camera Exposure Control for Outdoor Mobile Platforms",
@@ -247,7 +289,10 @@ const publications = [
     "type": "Journal",
     "links": {
       "Video": "https://youtu.be/2Ranh6OHLDo"
-    }
+    },
+    "image": "assets/papers/camera-exposure.png",
+    "preview": "assets/papers/thumbs/camera-exposure.webp",
+    "alt": "A camera-equipped mobile robot and exposure comparisons on roads with lane markings, deep shadows and bright sunlight."
   },
   {
     "title": "Geometry Guided Three-Dimensional Propagation for Depth From Small Motion",
@@ -261,7 +306,10 @@ const publications = [
     "venue": "IEEE Signal Processing Letters",
     "year": "2017",
     "type": "Journal",
-    "links": {}
+    "links": {},
+    "image": "assets/papers/small-motion.png",
+    "preview": "assets/papers/thumbs/small-motion.webp",
+    "alt": "A stone sculpture, its point cloud and close-ups of surface depth estimates."
   },
   {
     "title": "Robot system of DRC‐HUBO+ and control strategy of team KAIST in DARPA robotics challenge finals",
@@ -278,7 +326,10 @@ const publications = [
       "Paper": "https://onlinelibrary.wiley.com/doi/abs/10.1002/rob.21673",
       "Video": "https://youtu.be/wVvDUiwsCCk",
       "Video 2": "https://youtu.be/j8ExIeqVb8Y"
-    }
+    },
+    "image": "assets/papers/drc-hubo.png",
+    "preview": "assets/papers/thumbs/drc-hubo.webp",
+    "alt": "Front view of the DRC-HUBO+ humanoid robot with close-ups of its joint modules and motor control boards."
   },
   {
     "title": "Structure-from-motion in 3D space using 2D lidars",
@@ -292,7 +343,10 @@ const publications = [
     "venue": "Sensors",
     "year": "2017",
     "type": "Journal",
-    "links": {}
+    "links": {},
+    "image": "assets/papers/lidar-sfm.png",
+    "preview": "assets/papers/thumbs/lidar-sfm.webp",
+    "alt": "A 2D LiDAR rig, a staircase and a 3D reconstruction with the sensor trajectory in red."
   }
 ];
 const siteContent = {
