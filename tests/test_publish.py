@@ -103,6 +103,22 @@ class StaticSiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             publish.build(self.site, self.dist)
 
+    def test_domestic_publication(self):
+        paper = {**self.paper, "title": "국내 논문", "alternateTitle": "A paper",
+                 "authors": ["김연구"], "alternateAuthors": ["Researcher Kim"],
+                 "scope": "Domestic", "illustration": True,
+                 "links": {"Program": "https://example.org/program.pdf#page=42"}}
+        self.set_papers([paper])
+        publish.build(self.site, self.dist)
+        self.set_papers([paper, self.paper])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            publish.build(self.site, self.dist)
+        for change in ({"scope": "Local"}, {"alternateAuthors": []}, {"alternateAuthors": [" "]},
+                       {"alternateTitle": 42}, {"illustration": "false"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.set_papers([{**paper, **change}])
+                publish.build(self.site, self.dist)
+
     def test_links_and_backend_references(self):
         for url in ("https://example.notion.site/a", "https://app.notion.com/x",
                     "http://example.org", "https://example.org/?X-Amz-Signature=abc",

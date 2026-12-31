@@ -128,10 +128,27 @@ def validate(files):
     papers = dataset("data.js", "publications")
     content = dataset("data.js", "siteContent")
     directory = dataset("directory.js", "directory")
-    titles = {" ".join(paper["title"].casefold().split()) for paper in papers}
-    if not titles or "" in titles or len(titles) != len(papers):
-        raise ValueError("Missing or duplicate publication titles")
+    if not papers:
+        raise ValueError("Missing publications")
+    titles = set()
     for paper in papers:
+        names = [paper.get("title")]
+        if "alternateTitle" in paper:
+            names.append(paper["alternateTitle"])
+        for value in names:
+            title = " ".join(value.casefold().split()) if isinstance(value, str) else ""
+            if not title or title in titles:
+                raise ValueError("Missing or duplicate publication titles")
+            titles.add(title)
+        if paper.get("scope", "International") not in ("Domestic", "International"):
+            raise ValueError(f"Invalid publication scope for {paper['title']}")
+        if "alternateAuthors" in paper:
+            authors = paper["alternateAuthors"]
+            if (not isinstance(authors, list) or len(authors) != len(paper.get("authors", []))
+                    or not all(isinstance(name, str) and name.strip() for name in authors)):
+                raise ValueError(f"Check alternate authors for {paper['title']}")
+        if "illustration" in paper and not isinstance(paper["illustration"], bool):
+            raise ValueError(f"Expected a boolean illustration flag for {paper['title']}")
         image = paper.get("image")
         for asset in (image, paper.get("preview", image)):
             if (not isinstance(asset, str) or not asset.startswith("assets/") or asset not in files

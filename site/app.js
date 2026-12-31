@@ -4,9 +4,13 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 // The optional cover view shows the masthead by itself.
 const coverView = new URLSearchParams(location.search).get('view')==='cover';
 if(coverView)document.documentElement.classList.add('cover-view');
-const types = ['All',...new Set(publications.map(p=>p.type).filter(Boolean))];
-const years = ['All',...new Set(publications.map(p=>String(p.year)))];
-const state = {type:'All',year:'All',q:''};
+const paperFilters={
+  scope:['All','Domestic','International'],
+  type:['All','Journal','Conference'],
+  year:['All',...new Set(publications.map(p=>String(p.year)))]
+};
+const filterKeys=Object.keys(paperFilters);
+const state={scope:'All',type:'All',year:'All',q:''};
 function node(tag,css,text){
   const n=document.createElement(tag);
   if(css)n.className=css;
@@ -32,10 +36,10 @@ function localLink(hash,label){
   const a=node('a','quiet',label);
   a.href=hash;a.append(icon('arrow'));return a;
 }
-const illustrated=publications.filter(p=>p.image);
-$('#latest-research').hidden=!publications.length;
-(illustrated.length?illustrated:publications).slice(0,3).forEach(p=>{
-  const url=webLink(p.links?.Project)||webLink(p.links?.Paper)||webLink(p.links?.arXiv);
+const recent=publications.filter(p=>!p.illustration);
+$('#latest-research').hidden=!recent.length;
+recent.slice(0,3).forEach(p=>{
+  const url=webLink(p.links?.Project)||webLink(p.links?.Paper)||webLink(p.links?.arXiv)||webLink(p.links?.Program);
   const card=url?link(url,'card'):node('a','card');
   if(!url)card.href='#publications?q='+encodeURIComponent(p.title);
   const picture=node('figure'),src=p.preview||p.image;
@@ -49,7 +53,9 @@ $('#latest-research').hidden=!publications.length;
   }
   const tag=node('span',null,p.label||p.venue||p.type);
   tag.append(node('i'),p.year);
-  card.append(picture,tag,node('h3',null,p.shortTitle||p.title));
+  const heading=node('h3',null,p.shortTitle||p.title);
+  if(/[가-힣]/.test(heading.textContent))heading.lang='ko';
+  card.append(picture,tag,heading);
   $('#cards').append(card);
 });
 function makeFilters(field,items){
@@ -60,7 +66,7 @@ function makeFilters(field,items){
     group.append(btn);
   }
 }
-makeFilters('year',years);makeFilters('type',types);
+for(const field of filterKeys)makeFilters(field,paperFilters[field]);
 function paper(p,number,collection){
   const row=node('article','paper');
   const figure=node('button','paper-figure'),img=node('img');
@@ -74,9 +80,18 @@ function paper(p,number,collection){
   collection.push({group:p,image:{src:p.image,alt:p.alt}});
   figure.addEventListener('click',()=>displayPhoto(index,collection));
   const title=node('h3'),detail=node('div'),links=node('div','linkrow');
-  const primary=webLink(p.links?.Paper)||webLink(p.links?.arXiv)||webLink(p.links?.Project);
+  const primary=webLink(p.links?.Paper)||webLink(p.links?.arXiv)||webLink(p.links?.Project)||webLink(p.links?.Program);
+  if(/[가-힣]/.test(p.title))title.lang='ko';
   title.append(node('span','paper-number','['+number+'] '),primary?link(primary,'',p.title):p.title);
-  const authors=node('p','authors',p.authors.join(', '));
+  detail.append(title);
+  if(p.alternateTitle&&normalize(p.alternateTitle)!==normalize(p.title)){
+    const alternate=node('p','alternate-title',p.alternateTitle);
+    if(/[가-힣]/.test(p.alternateTitle))alternate.lang='ko';
+    detail.append(alternate);
+  }
+  const authors=node('p','authors',p.authors.join(', ')),venue=node('p','venue',p.venue);
+  if(/[가-힣]/.test(p.venue))venue.lang='ko';
+  if(/[가-힣]/.test(authors.textContent))authors.lang='ko';
   for(const [name,url] of Object.entries(p.links||{})){
     if(!webLink(url))continue;
     const option=link(url,'',name);
@@ -84,32 +99,42 @@ function paper(p,number,collection){
     option.setAttribute('aria-label',option.textContent+' — '+p.title);
     links.append(option);
   }
-  detail.append(title,node('p','venue',p.venue),authors);
+  if(p.illustration)links.append(node('span','figure-note','Concept illustration'));
+  if(p.programNote){
+    const note=node('span','figure-note',p.programNote);
+    note.lang='ko';links.append(note);
+  }
+  detail.append(venue,authors);
   if(links.childElementCount)detail.append(links);
   row.append(figure,detail);return row;
 }
 function normalize(s){
   return s.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/g,'-').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 }
-const shortNames=[
-  ['IEEE Robotics and Automation Letters','ral'],
-  ['IEEE/CVF Conference on Computer Vision and Pattern Recognition','cvpr'],
-  ['Journal of Institute of Control, Robotics and Systems','icros']
+const venueAliases=[
+  ['ral',/ieee robotics and automation letters/],
+  ['cvpr',/ieee cvf conference on computer vision and pattern recognition/],
+  ['icros',/journal of institute of control robotics and systems|제어\s*로봇\s*시스템\s*학회/]
 ];
+function paperScope(p){return p.scope==='Domestic'?'Domestic':'International'}
+function paperAuthors(p){return [...p.authors,...(p.alternateAuthors||[])]}
+function paperMatches(p,terms){
+  if(state.scope!=='All'&&state.scope!==paperScope(p))return false;
+  if(state.year!=='All'&&state.year!==String(p.year))return false;
+  if(state.type!=='All'&&state.type!==p.type)return false;
+  const venue=normalize(p.venue);
+  const corpus=normalize([p.title,p.alternateTitle,...paperAuthors(p),venue,p.label,p.year,p.keywords,p.type,paperScope(p)].join(' '));
+  return terms.every(word=>{
+    const alias=venueAliases.find(([key])=>key===word);
+    return alias?alias[1].test(venue)||corpus.split(' ').includes(word):corpus.includes(word);
+  });
+}
 function results(save=false){
-  for(const key of ['type','year']){
+  for(const key of filterKeys){
     $$('#'+key+'s button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.value===state[key])));
   }
   const terms=normalize(state.q).replace(/\bra\s+l\b/g,'ral').split(/\s+/).filter(Boolean);
-  const records=publications.filter(p=>{
-    if(state.year!=='All'&&state.year!==String(p.year))return false;
-    if(state.type!=='All'&&state.type!==p.type)return false;
-    const corpus=normalize([p.title,p.venue,p.year,...p.authors].join(' '));
-    return terms.every(word=>{
-      const alias=shortNames.find(([,key])=>key===word);
-      return alias?p.venue.startsWith(alias[0]):corpus.includes(word);
-    });
-  });
+  const records=publications.filter(p=>paperMatches(p,terms));
   const root=$('#results');root.replaceChildren();
   // The lightbox follows the visible results, including active filters and search.
   const figures=[];
@@ -121,21 +146,23 @@ function results(save=false){
     root.append(group);
   }
   $('#total').textContent=records.length+' of '+publications.length+' publications';
-  $('#clear').disabled=state.q===''&&state.type==='All'&&state.year==='All';
+  $('#clear').disabled=state.q===''&&filterKeys.every(key=>state[key]==='All');
   if(!records.length){
     const box=node('div','empty'),btn=node('button','clear','Show all publications');
     btn.addEventListener('click',reset);
-    box.append(node('h2',null,'No matching publications'),node('p',null,'Try another year, publication type or keyword.'),btn);root.append(box);
+    box.append(node('h2',null,'No matching publications'),node('p',null,'Try a different scope, type, year or keyword.'),btn);root.append(box);
   }
   if(save){
     const query=new URLSearchParams();
-    if(state.type!=='All')query.set('type',state.type);
-    if(state.year!=='All')query.set('year',state.year);
+    for(const key of filterKeys)if(state[key]!=='All')query.set(key,state[key]);
     if(state.q)query.set('q',state.q);
     try{history.replaceState(null,'','#publications'+(query.size?'?'+query.toString():''))}catch{}
   }
 }
-function reset(){Object.assign(state,{type:'All',year:'All',q:''});$('#q').value='';results(true);$('#q').focus({preventScroll:true})}
+function reset(){
+  for(const key of filterKeys)state[key]='All';
+  state.q='';$('#q').value='';results(true);$('#q').focus({preventScroll:true});
+}
 $('#clear').addEventListener('click',reset);
 $('#q').addEventListener('input',e=>{state.q=e.target.value;results(true)});
 
@@ -294,7 +321,7 @@ function personCard(person){
   const links=node('div','person-links');
   const scholar=detailLink(person.scholar,'Google Scholar');
   if(scholar)links.append(scholar);
-  if(publications.some(p=>p.authors.includes(person.name))){
+  if(publications.some(p=>paperAuthors(p).includes(person.name))){
     const papers=localLink('#publications?q='+encodeURIComponent(person.name),'Publications');
     papers.setAttribute('aria-label','Publications by '+person.name);
     links.append(papers);
@@ -402,8 +429,10 @@ function navigate(event){
   if(page==='projects')filterProjects('All');
   if(browse){
     const params=new URLSearchParams(options);
-    state.type=types.includes(params.get('type'))?params.get('type'):'All';
-    state.year=years.includes(params.get('year'))?params.get('year'):'All';
+    for(const key of filterKeys){
+      const value=params.get(key);
+      state[key]=paperFilters[key].includes(value)?value:'All';
+    }
     state.q=params.get('q')||'';$('#q').value=state.q;results();
   }
   if(landing)drawScan();

@@ -21,6 +21,10 @@ People need a name, group and photo. Profiles link to the publications list when
 
 For every publication, set `image` to the local figure and `alt` to a short description of what it shows. An optional `preview` in `assets/papers/thumbs/` keeps the list fast on mobile. Use the same uncropped figure for both sizes. Selecting a figure opens the full image, and the arrows follow the current search results.
 
+Set `scope` to `Domestic` for [Korean journals and conferences](https://rcvlab-inha.github.io/#publications?scope=Domestic). The default is `International`. Set `type` to `Journal` or `Conference` and keep the list in reverse chronological order. Use `alternateTitle` for a published title in another language and `alternateAuthors` for searchable names in the same order as the byline. Use `keywords` for additional search terms.
+
+Link to the article under `links.Paper` or to the official conference schedule under `links.Program`. When using an original explanatory graphic, label it “Concept illustration” and set `illustration` to `true`. The homepage highlights the latest three papers with research figures.
+
 The repository and its history are public. Only commit material cleared for public release. Check photo permissions and strip private metadata before uploading.
 
 ## Preview and publish

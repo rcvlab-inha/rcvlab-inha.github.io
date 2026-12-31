@@ -1,5 +1,34 @@
 const publications = [
   {
+    "title": "통신 효율적인 멀티로봇 공간 정렬을 위한 신뢰도 기반 점군 전송",
+    "authors": [
+      "윤창준",
+      "황재민",
+      "양윤모",
+      "심인욱",
+      "고승우"
+    ],
+    "alternateAuthors": [
+      "Chang-jun Yun",
+      "Jae-min Hwang",
+      "Yunmo Yang",
+      "Inwook Shim",
+      "Seung-Woo Ko"
+    ],
+    "venue": "한국통신학회 2026년도 추계종합학술발표회 · 20B-P-46",
+    "year": "2026",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KICS",
+    "keywords": "KICS confidence point cloud transmission multi-robot alignment",
+    "links": {
+      "Program": "https://conf.kics.or.kr/2026f/downloadProgram?type=program#page=78"
+    },
+    "image": "assets/papers/reliable-cloud.svg",
+    "illustration": true,
+    "alt": "Concept illustration of two robots aligning their maps by exchanging selected high-confidence points."
+  },
+  {
     "title": "Camera-LiDAR-based Indirect Evaluation of Estimated Driving Trajectories for Aircraft MRO Inspection Robots",
     "authors": [
       "Minyoung Jang",
@@ -19,7 +48,18 @@ const publications = [
     "shortTitle": "Camera–LiDAR Evaluation of Aircraft Inspection Robots",
     "label": "J. ICROS",
     "preview": "assets/papers/thumbs/mro.webp",
-    "alt": "Camera view of an aircraft hangar with the inspection robot’s projected trajectory and pose error."
+    "alt": "Camera view of an aircraft hangar with the inspection robot’s projected trajectory and pose error.",
+    "scope": "Domestic",
+    "alternateTitle": "항공 MRO 검사 로봇의 추정 주행 궤적에 대한 카메라-라이다 기반 간접 평가",
+    "alternateAuthors": [
+      "장민영",
+      "김수지",
+      "이민호",
+      "오형석",
+      "조상욱",
+      "심인욱"
+    ],
+    "keywords": "제어로봇시스템학회 논문지 ICROS"
   },
   {
     "title": "SyNeT: Synthetic Negatives for Traversability Learning",
@@ -47,6 +87,272 @@ const publications = [
     "alt": "A mobile robot and a synthetic bicycle obstacle alongside a terrain similarity map."
   },
   {
+    "title": "통신 효율적 다중 로봇 SLAM을 위한 Feature Point Cloud 벡터 양자화",
+    "authors": [
+      "이호준",
+      "고승우",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Hojun Lee",
+      "Seung-Woo Ko",
+      "Inwook Shim"
+    ],
+    "venue": "한국통신학회 2026년도 하계종합학술발표회 · 36B-P-42",
+    "year": "2026",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KICS",
+    "keywords": "KICS vector quantization multi-robot SLAM",
+    "links": {
+      "Program": "https://conf.kics.or.kr/2026s/downloadProgram?type=program#page=143"
+    },
+    "image": "assets/papers/cloud-quantization.svg",
+    "illustration": true,
+    "alt": "Concept illustration of feature vectors encoded as codebook indices for transmission between robots."
+  },
+  {
+    "title": "실환경에서의 5G-V2V 통신 기반 다중 로봇 SLAM의 실증 및 타당성 연구",
+    "authors": [
+      "양윤모",
+      "황재민",
+      "윤창준",
+      "고승우",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Yunmo Yang",
+      "Jae-min Hwang",
+      "Chang-jun Yun",
+      "Seung-Woo Ko",
+      "Inwook Shim"
+    ],
+    "venue": "한국통신학회 2026년도 하계종합학술발표회 · 20C-3",
+    "year": "2026",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KICS",
+    "keywords": "KICS multi-robot SLAM 5G field demonstration",
+    "links": {
+      "Program": "https://conf.kics.or.kr/2026s/downloadProgram?type=program#page=95"
+    },
+    "image": "assets/papers/5g-v2v.svg",
+    "illustration": true,
+    "alt": "Concept illustration of two robots sharing map information over a 5G vehicle-to-vehicle link."
+  },
+  {
+    "title": "엔트로피 기반 저조도, 저텍스처 환경에서의 스테레오 깊이 추정",
+    "alternateTitle": "Entropy-based Stereo Depth Estimation in Low-light and Textureless Environments",
+    "authors": [
+      "이재준",
+      "심인욱",
+      "김학일"
+    ],
+    "alternateAuthors": [
+      "Jaejun Lee",
+      "Inwook Shim",
+      "Hakil Kim"
+    ],
+    "venue": "제어로봇시스템학회 논문지 32(4), 504–511",
+    "year": "2026",
+    "type": "Journal",
+    "scope": "Domestic",
+    "label": "J. ICROS",
+    "shortTitle": "Stereo Depth Estimation in Low-Light and Textureless Environments",
+    "keywords": "ICROS Journal of Institute of Control Robotics and Systems",
+    "links": {
+      "Paper": "https://doi.org/10.5302/J.ICROS.2026.25.0342"
+    },
+    "image": "assets/papers/stereo-entropy.jpg",
+    "preview": "assets/papers/thumbs/stereo-entropy.webp",
+    "alt": "Nighttime road images with ground truth and estimated stereo disparity maps on the MS2 dataset."
+  },
+  {
+    "title": "스케일 및 시프트 예측을 활용한 스트리밍 비디오 상대 깊이 추정 모델의 절대 깊이로의 확장",
+    "alternateTitle": "Metric-FlashDepth: Extending Streaming Video Relative Depth Estimation Model to Metric Depth via Scale and Shift Prediction",
+    "authors": [
+      "윤희상",
+      "김학일",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Heesang Yoon",
+      "Hakil Kim",
+      "Inwook Shim"
+    ],
+    "venue": "제어로봇시스템학회 논문지 32(4), 489–497",
+    "year": "2026",
+    "type": "Journal",
+    "scope": "Domestic",
+    "label": "J. ICROS",
+    "shortTitle": "Metric-FlashDepth for Streaming Video",
+    "keywords": "ICROS Journal of Institute of Control Robotics and Systems",
+    "links": {
+      "Paper": "https://doi.org/10.5302/J.ICROS.2026.25.0338"
+    },
+    "image": "assets/papers/metric-flashdepth.png",
+    "preview": "assets/papers/thumbs/metric-flashdepth.webp",
+    "alt": "Five UnrealStereo4K frames with ground truth depth and estimates from three depth models."
+  },
+  {
+    "title": "로봇주행가능성 정보 적용을 위한 코스트맵 프레임워크 경량화",
+    "alternateTitle": "Lightweight Costmap Framework for Applying Traversability Information",
+    "authors": [
+      "이민호",
+      "박윤수",
+      "김보메나",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Minho Lee",
+      "Younsoo Park",
+      "Bomena Kim",
+      "Inwook Shim"
+    ],
+    "venue": "제21회 한국로봇종합학술대회 (KRoC 2026) · FA3",
+    "year": "2026",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KRoC",
+    "keywords": "KROS 한국로봇학회",
+    "links": {
+      "Program": "https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20250902&CpPage=298#CONF"
+    },
+    "image": "assets/papers/lightweight-costmap.jpg",
+    "preview": "assets/papers/thumbs/lightweight-costmap.webp",
+    "alt": "Robot costmap and surrounding point cloud with two front camera views of grass and pavement."
+  },
+  {
+    "title": "다중로봇 SLAM을 위한 V2X 통신기반 센서데이터 교환 방법",
+    "alternateTitle": "V2X communication-based sensor data exchange method for multi-robot SLAM",
+    "authors": [
+      "양윤모",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Yunmo Yang",
+      "Inwook Shim"
+    ],
+    "venue": "제21회 한국로봇종합학술대회 (KRoC 2026) · FA3",
+    "year": "2026",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KRoC",
+    "keywords": "KROS 한국로봇학회 디스크립터 교환 방법",
+    "programNote": "학회 프로그램에는 ‘디스크립터 교환 방법’으로 표기되어 있습니다.",
+    "links": {
+      "Program": "https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20250902&CpPage=298#CONF"
+    },
+    "image": "assets/papers/sensor-exchange.jpg",
+    "preview": "assets/papers/thumbs/sensor-exchange.webp",
+    "alt": "Two wheeled robots with LiDAR, an inertial sensor and 5G-V2X transmitter and receiver units."
+  },
+  {
+    "title": "V2X 기반 협력 다중 로봇 SLAM",
+    "alternateTitle": "V2X-Based Cooperative Multi-Robot SLAM",
+    "authors": [
+      "양윤모",
+      "황재민",
+      "윤창준",
+      "고승우",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Yunmo Yang",
+      "Jae-min Hwang",
+      "Chang-jun Yun",
+      "Seung-Woo Ko",
+      "Inwook Shim"
+    ],
+    "venue": "한국통신학회 2026년도 동계종합학술발표회 논문집, 394–395 · 15B-1",
+    "year": "2026",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KICS",
+    "keywords": "KICS",
+    "links": {
+      "Paper": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12738209"
+    },
+    "image": "assets/papers/cooperative-slam.jpg",
+    "preview": "assets/papers/thumbs/cooperative-slam.webp",
+    "alt": "Data flow between two robots showing V2X packing, transmission, local SLAM and collaborative pose optimization."
+  },
+  {
+    "title": "카메라 시야각 변화에 강건한 차선 인식 방법",
+    "alternateTitle": "Robust Lane Detection Method against Viewpoint Variations",
+    "authors": [
+      "박윤수",
+      "안지훈",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Younsoo Park",
+      "Jihun An",
+      "Inwook Shim"
+    ],
+    "venue": "한국ITS학회논문지 24(5), 200–212",
+    "year": "2025",
+    "type": "Journal",
+    "scope": "Domestic",
+    "label": "J. KITS",
+    "keywords": "KITS The Journal of The Korea Institute of Intelligent Transport Systems",
+    "links": {
+      "Paper": "https://doi.org/10.12815/kits.2025.24.5.200"
+    },
+    "image": "assets/papers/lane-viewpoint.jpg",
+    "preview": "assets/papers/thumbs/lane-viewpoint.webp",
+    "alt": "Paired street views comparing lane markings detected from different camera viewpoints."
+  },
+  {
+    "title": "보조적인 UWB 거리 팩터를 사용하는 시각-관성 SLAM",
+    "alternateTitle": "Visual-Inertial SLAM with Auxiliary UWB Range Factor",
+    "authors": [
+      "이정우",
+      "김주원",
+      "고승우",
+      "심인욱",
+      "조영근"
+    ],
+    "venue": "제40회 제어로봇시스템학회 학술대회 (ICROS 2025), 473–474",
+    "year": "2025",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "ICROS",
+    "keywords": "ICROS Inwook Shim Seung-Woo Ko",
+    "links": {
+      "Paper": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12313362"
+    },
+    "image": "assets/papers/uwb-slam.svg",
+    "illustration": true,
+    "alt": "Concept illustration of visual and inertial tracking with a range measurement to a UWB anchor."
+  },
+  {
+    "title": "저전력 NPU 임베디드 보드 환경에서 실시간 차선 인식에 대한 연구",
+    "alternateTitle": "Real-Time Lane Detection in Low-Power NPU Device",
+    "authors": [
+      "박윤수",
+      "김보메나",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Younsoo Park",
+      "Bomena Kim",
+      "Inwook Shim"
+    ],
+    "venue": "제20회 한국로봇종합학술대회 (KRoC 2025) · TA3",
+    "year": "2025",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KRoC",
+    "keywords": "KROS 한국로봇학회",
+    "links": {
+      "Program": "https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20240802&CpPage=246#CONF"
+    },
+    "image": "assets/papers/npu-lane.jpg",
+    "preview": "assets/papers/thumbs/npu-lane.webp",
+    "alt": "Lane detection results on TuSimple road images using an RTX 4090 GPU and a low-power NPU."
+  },
+  {
     "title": "Close imitation of expert retouching for black-and-white photography",
     "authors": [
       "Seunghyun Shin",
@@ -67,6 +373,30 @@ const publications = [
     "label": "CVPR",
     "preview": "assets/papers/thumbs/retouching.webp",
     "alt": "Training and inference for expert black-and-white retouching, with examples of different photographic styles."
+  },
+  {
+    "title": "누적 Point Cloud 기반 다중 로봇 시스템을 위한 향상된 LiDAR 매칭",
+    "alternateTitle": "Enhanced LiDAR Matching for Multi-Robot System Using Accumulated Point Cloud",
+    "authors": [
+      "민관돈",
+      "심인욱"
+    ],
+    "alternateAuthors": [
+      "Kwandon Min",
+      "Inwook Shim"
+    ],
+    "venue": "제19회 한국로봇종합학술대회 (KRoC 2024) · FA8",
+    "year": "2024",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KRoC",
+    "keywords": "KROS 한국로봇학회",
+    "links": {
+      "Program": "https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20230902&CpPage=192#CONF"
+    },
+    "image": "assets/papers/lidar-matching.png",
+    "preview": "assets/papers/thumbs/lidar-matching.webp",
+    "alt": "Comparison of inter-robot LiDAR matching using 64-channel, 16-channel and accumulated 16-channel point clouds."
   },
   {
     "title": "EasyFuse: Easy-to-learn Visible and Infrared Image Fusion Framework based on Unpaired Set",
@@ -143,6 +473,34 @@ const publications = [
     "image": "assets/papers/scate.png",
     "preview": "assets/papers/thumbs/scate.webp",
     "alt": "Three simulated vehicles above maps of the terrain each vehicle can traverse."
+  },
+  {
+    "title": "자율주행 차량과 드론의 협업을 위한 통합 시스템 설계",
+    "alternateTitle": "Integrating Autonomous Vehicle and Drone for Collaborative Service",
+    "authors": [
+      "송승한",
+      "이승엽",
+      "심인욱",
+      "김학일"
+    ],
+    "alternateAuthors": [
+      "Seunghan Song",
+      "Seungyeop Lee",
+      "Inwook Shim",
+      "Hakil Kim"
+    ],
+    "venue": "한국자동차공학회 2022 추계학술대회, 2169–2170",
+    "year": "2022",
+    "type": "Conference",
+    "scope": "Domestic",
+    "label": "KSAE",
+    "keywords": "KSAE",
+    "links": {
+      "Paper": "https://www.ksae.org/journal_list/search_index.php?mode=view&sid=51726&gubun=2&year=2022&month=11"
+    },
+    "image": "assets/papers/vehicle-drone.svg",
+    "illustration": true,
+    "alt": "Concept illustration of an autonomous vehicle coordinating with a drone over a wireless link."
   },
   {
     "title": "SLiDE: Self-supervised LiDAR De-snowing through Reconstruction Difficulty",

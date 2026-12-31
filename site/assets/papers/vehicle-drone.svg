@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" role="img" aria-labelledby="title desc">
+<title id="title">Vehicle and drone coordination</title><desc id="desc">A drone uses a vehicle-to-drone communication link while approaching a landing pad on a moving autonomous car.</desc>
+<rect width="1040" height="560" fill="#FFFEFB"/>
+<polygon points="0 360 1040 296 1040 436 0 500" fill="#D7E4E6"/>
+<polygon points="0 371 1040 307 1040 425 0 489" fill="#425B6D"/>
+<path d="M0 385L1040 321M0 475L1040 411" fill="none" stroke="#8BA6B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 431L1060 365" fill="none" stroke="#F9F4D9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50 36"/>
+<path d="M408 101Q556 72 624 147Q646 167 649 198" fill="none" stroke="#037F83" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 11"/>
+<path d="M648 189L649.1 197.5" fill="none" stroke="#037F83" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="651 213 640.4 198.2 657.6 196.1" fill="#037F83"/>
+<path d="M335 355l73 -6" fill="none" stroke="#037F83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M335 366l73 -6" fill="none" stroke="#037F83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M307 383L417.4 374.2" fill="none" stroke="#F5F5EF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="432 373 417.7 382.3 416.4 366.1" fill="#F5F5EF"/>
+<path d="M311 165L524.5 249.3" fill="none" stroke="#153049" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="539 255 520.9 257.2 527.3 241.1" fill="#153049"/>
+<path d="M530 271L328.5 192.7" fill="none" stroke="#E86526" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="314 187 332 184.7 325.8 200.9" fill="#E86526"/>
+<g transform="translate(704 371) scale(1.23 1.23)">
+<ellipse cx="3" cy="44" rx="206" ry="21" fill="#A7B9BD"/>
+<polygon points="-187 -14 -155 -25 114 -50 197 -25 203 7 176 32 -56 55 -171 37" fill="#0F243A"/>
+<ellipse cx="-121" cy="23" rx="32" ry="31" fill="#0F243A"/>
+<ellipse cx="96" cy="2" rx="32" ry="31" fill="#0F243A"/>
+<polygon points="-187 -36 -158 -54 -114 -95 17 -111 89 -103 146 -62 185 -55 204 -30 202 1 145 15 -94 35 -185 21" fill="#B2C8CE"/>
+<polygon points="-187 -36 -141 -59 -104 -98 14 -113 93 -100 151 -62 185 -55 204 -30 166 -25 -159 0 -187 -9" fill="#E4EBEC"/>
+<polygon points="-160 -40 -114 -90 -61 -91 -56 -48" fill="#153049"/>
+<polygon points="-49 -91 20 -96 76 -59 -45 -48" fill="#153049"/>
+<polygon points="32 -98 90 -95 145 -62 86 -60" fill="#3D637D"/>
+<polygon points="-146 -45 -111 -84 -95 -84 -123 -47" fill="#385A71"/>
+<polygon points="46 -93 80 -93 110 -65 93 -65" fill="#66869A"/>
+<polygon points="-179 -27 68 -49 71 -44 -178 -19" fill="#208D8C"/>
+<path d="M-52 -41l5 50M58 -49l6 35M-147 8L-67 0" fill="none" stroke="#496376" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="129 -23 164 -26 182 -39 150 -36" fill="#FDF7DC" stroke="#153049" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="187 -22 203 -25 201 -16 161 -4 148 -6" fill="#153049"/>
+<polygon points="-187 -33 -173 -29 -178 -11 -187 -16" fill="#E86526"/>
+<ellipse cx="-121" cy="23" rx="35" ry="34" fill="#153049"/>
+<ellipse cx="-121" cy="23" rx="29" ry="29" fill="#0F243A"/>
+<ellipse cx="-121" cy="23" rx="21" ry="21" fill="#9FB4BD"/>
+<ellipse cx="-121" cy="23" rx="16" ry="16" fill="#153049"/>
+<path d="M-121 23L-105 23" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-121 23L-113 36.9" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-121 23L-129 36.9" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-121 23L-137 23" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-121 23L-129 9.1" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-121 23L-113 9.1" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-121" cy="23" r="6" fill="#0F243A"/>
+<ellipse cx="100" cy="4" rx="35" ry="34" fill="#153049"/>
+<ellipse cx="100" cy="4" rx="29" ry="29" fill="#0F243A"/>
+<ellipse cx="100" cy="4" rx="21" ry="21" fill="#9FB4BD"/>
+<ellipse cx="100" cy="4" rx="16" ry="16" fill="#153049"/>
+<path d="M100 4L116 4" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 4L108 17.9" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 4L92 17.9" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 4L84 4" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 4L92 -9.9" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 4L108 -9.9" fill="none" stroke="#B5C8CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100" cy="4" r="6" fill="#0F243A"/>
+<polygon points="-112 -106 14 -118 83 -106 -34 -95" fill="#667F8D"/>
+<path d="M-100 -95v-19" fill="none" stroke="#153049" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 -95v-19" fill="none" stroke="#153049" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="-144 -116 2 -132 61 -111 -84 -95 -144 -110" fill="#153049"/>
+<polygon points="-144 -116 2 -132 61 -111 -84 -95" fill="#288984"/>
+<g transform="matrix(1 -.11 .75 .24 -42 -113)">
+<circle cx="0" cy="0" r="45" fill="none" stroke="white" stroke-width="7"/>
+<path d="M-16 -25V25M16 -25V25M-16 0H16" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(224 136) scale(1.06 1.06)">
+<g transform="translate(0 0) scale(-1 1)">
+<path d="M30 4L46 46H77M46 46H31" fill="none" stroke="#153049" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 2L91 -28" fill="none" stroke="#153049" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="79" y="-49" width="24" height="23" rx="5" fill="#153049"/>
+<rect x="79" y="-44" width="24" height="6" rx="0" fill="#E86526"/>
+<ellipse cx="91" cy="-50" rx="48" ry="9" fill="#D1E4E6"/>
+<path d="M54 -54l74 8" fill="none" stroke="#153049" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="91" cy="-52" rx="7" ry="5" fill="#476881"/>
+<path d="M22 2L124 8" fill="none" stroke="#153049" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="-13" width="24" height="23" rx="5" fill="#153049"/>
+<rect x="112" y="-8" width="24" height="6" rx="0" fill="#E86526"/>
+<ellipse cx="124" cy="-14" rx="48" ry="9" fill="#D1E4E6"/>
+<path d="M87 -18l74 8" fill="none" stroke="#153049" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="124" cy="-16" rx="7" ry="5" fill="#476881"/>
+</g>
+<g transform="translate(0 0) scale(1 1)">
+<path d="M30 4L46 46H77M46 46H31" fill="none" stroke="#153049" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 2L91 -28" fill="none" stroke="#153049" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="79" y="-49" width="24" height="23" rx="5" fill="#153049"/>
+<rect x="79" y="-44" width="24" height="6" rx="0" fill="#E86526"/>
+<ellipse cx="91" cy="-50" rx="48" ry="9" fill="#D1E4E6"/>
+<path d="M54 -54l74 8" fill="none" stroke="#153049" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="91" cy="-52" rx="7" ry="5" fill="#476881"/>
+<path d="M22 2L124 8" fill="none" stroke="#153049" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="-13" width="24" height="23" rx="5" fill="#153049"/>
+<rect x="112" y="-8" width="24" height="6" rx="0" fill="#E86526"/>
+<ellipse cx="124" cy="-14" rx="48" ry="9" fill="#D1E4E6"/>
+<path d="M87 -18l74 8" fill="none" stroke="#153049" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="124" cy="-16" rx="7" ry="5" fill="#476881"/>
+</g>
+<polygon points="-52 -13 -20 -29 21 -29 52 -13 47 11 21 23 -26 23 -47 10" fill="#153049"/>
+<polygon points="-52 -13 -20 -29 21 -29 52 -13 19 -1 -20 -1" fill="#E86526"/>
+<polygon points="-17 -24 20 -24 31 -16 20 -10 -20 -10 -31 -16" fill="#FCA15F"/>
+<rect x="-24" y="10" width="48" height="30" rx="8" fill="#0F243A"/>
+<circle cx="0" cy="24" r="11" fill="#BFD1D5"/>
+<circle cx="0" cy="24" r="8" fill="#037F83"/>
+<circle cx="-2" cy="22" r="3" fill="#D6FAFC"/>
+<circle cx="-38" cy="4" r="4" fill="#7AEEE0"/>
+<circle cx="38" cy="4" r="4" fill="#7AEEE0"/>
+</g>
+<text x="829" y="79" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#153049">Vehicle-to-drone</text>
+<text x="829" y="115" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#153049">communication</text>
+<text x="386" y="250" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#153049">V2D</text>
+<text x="221" y="46" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" fill="#153049">Autonomous drone</text>
+<text x="704" y="485" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" fill="#153049">Autonomous vehicle</text>
+<text x="843" y="190" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#037F83">Landing pad</text>
+<path d="M779 197L704 226" fill="none" stroke="#037F83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 507H1006" fill="none" stroke="#D5DFDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="524" width="31" height="5" rx="2" fill="#E86526"/>
+<text x="78" y="534" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="500" fill="#496376">Concept illustration</text>
+</svg>
