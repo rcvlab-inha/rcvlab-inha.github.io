@@ -227,3 +227,79 @@ body:has(#viewer[open]){overflow:hidden}
   #prev-photo{left:calc(50% - 50px)}
   #next-photo{right:calc(50% - 50px)}
 }
+
+/* Lab directory */
+#people:has([aria-current]) summary{color:var(--accent);font-weight:620}
+.directory-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+#graduates{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,64px)}
+#alumni .directory-top{justify-content:flex-end}
+.eyebrow{color:var(--accent);font-weight:650;text-transform:uppercase;font-size:13px;letter-spacing:.12em;margin-bottom:9px}
+.portrait{display:block;object-fit:cover;object-position:center 25%;width:100%;aspect-ratio:4/5;border-radius:8px;background:#faf7f5;box-shadow:0 0 0 1px #45240712}
+#faculty .person{display:grid;grid-template-columns:clamp(190px,19vw,250px) minmax(0,1fr);align-items:center;gap:clamp(28px,4.5vw,72px)}
+#faculty .person+.person{margin-top:40px}
+#faculty h3{font-size:clamp(27px,2.4vw,37px);margin-bottom:16px}
+#faculty .summary-text{max-width:72ch}
+.person-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:13px}
+#faculty .person-links{margin-top:22px}
+.student-group{margin-top:clamp(36px,4vw,66px);padding-top:34px;border-top:1px solid var(--line)}
+.student-group h2{font-size:clamp(23px,2vw,30px);margin-bottom:26px}
+.person-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3.7vw,58px)}
+.person-grid .portrait{max-width:240px}
+.person-grid .person-info{margin-top:17px}
+.person-grid :is(h2,h3){font-size:clamp(19px,1.65vw,24px);line-height:1.4;letter-spacing:-.024em}
+.degree{display:block;color:var(--accent);font-size:15px;font-weight:560;margin-top:3px;letter-spacing:0}
+.affiliation{margin-top:8px;color:var(--muted);font-size:15px}
+
+/* Research projects */
+#project-filter{display:flex;gap:clamp(20px,3vw,50px);border-bottom:1px solid var(--line)}
+#project-filter button{display:flex;align-items:baseline;gap:7px;padding:0 2px 13px;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--muted);font-weight:580}
+#project-filter button:hover,#project-filter [aria-pressed=true]{color:var(--accent);border-bottom-color:var(--orange)}
+#project-filter span{font-size:.8em;font-variant-numeric:tabular-nums}
+.project{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,5vw,78px);padding:clamp(30px,3.6vw,54px) 0;border-bottom:1px solid var(--line)}
+.project-body{max-width:79ch}
+.project-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px;margin-bottom:13px;color:var(--muted);font-size:14px;font-weight:510}
+.project-status{display:inline-flex;align-items:center;gap:7px;font-weight:650}
+.project-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#948a84}
+[data-status=Ongoing] .project-status{color:var(--accent)}
+[data-status=Ongoing] .project-status:before{background:var(--orange)}
+.project h2{font-size:clamp(21px,2vw,29px);line-height:1.32}
+.project-original{font-size:15px;color:var(--muted);margin-top:6px;word-break:keep-all}
+.project .summary-text{margin-top:15px;color:#443b36}
+.project .quiet{display:inline-flex;margin-top:15px}
+.project-image{position:relative;flex:0 0 34%;border-radius:8px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line)}
+.project-image img{display:block;width:100%;aspect-ratio:1.65;object-fit:contain}
+.project-image svg{position:absolute;right:7px;bottom:7px;width:30px;height:30px;padding:6px;color:white;background:#291f19c7;border-radius:50%}
+.project-image:hover svg{background:var(--accent)}
+.formula-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+#formula .action{margin-top:24px}
+#formula img{display:block;width:100%;height:auto;border-radius:9px}
+#formula figure{margin:clamp(34px,4vw,62px) 0}
+#formula figcaption{font-size:15px;color:var(--muted);margin-top:10px}
+#formula .quiet{display:inline-flex}
+@media(max-width:880px){
+  #faculty .person{align-items:start}
+  .project{gap:28px}.project-image{flex-basis:36%}
+  .person-grid .quiet{font-size:13px;gap:4px}
+}
+@media(max-width:740px){
+  .person-grid,#graduates{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px}
+  .project{flex-direction:column;align-items:start;gap:20px}
+  .project-image{width:100%;max-width:470px}
+  .formula-intro{grid-template-columns:1fr;gap:28px}
+  .project-meta{font-size:13px;gap:6px 12px}
+  .person-grid .person-info,.person-grid .person-links{margin-top:9px}
+}
+@media(max-width:600px){
+  #faculty .person{display:block}
+  #faculty .portrait{width:42%;max-width:150px;float:left;margin:0 20px 14px 0}
+  #faculty .eyebrow{padding-top:14px;font-size:11px}
+  #faculty h3{font-size:24px}
+  #faculty .summary-text{clear:left}
+  #faculty .person-links{margin-top:15px}
+  #graduates{grid-template-columns:1fr}
+  #graduates .person{display:grid;grid-template-columns:34% 1fr;align-items:start;gap:18px}
+  .affiliation{font-size:14px}
+  #project-filter{gap:clamp(12px,4vw,22px);font-size:clamp(12px,3.7vw,15px)}
+  #project-filter button{gap:4px;padding-inline:0}
+  .project h2{overflow-wrap:anywhere}
+}

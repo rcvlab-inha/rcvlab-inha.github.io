@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -16,34 +14,19 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.NOTION_SYNC == 'true')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Validate the template
+      - name: Test the static site
         run: |
-          node --check site/app.js
-          node --check site/data.js
-      - name: Prepare image processing for approved Notion uploads
-        run: |
-          python3.12 -m venv "$RUNNER_TEMP/rcv-python"
-          "$RUNNER_TEMP/rcv-python/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r scripts/requirements.txt
-          "$RUNNER_TEMP/rcv-python/bin/python" -m unittest discover -s tests -v
-      - name: Use the reviewed public snapshot
-        if: vars.NOTION_SYNC != 'true'
+          for script in site/*.js; do node --check "$script"; done
+          python3 -m unittest discover -s tests -v
+      - name: Validate public content and package GitHub Pages
         run: python3 scripts/publish.py
-      - name: Refresh from Notion
-        if: vars.NOTION_SYNC == 'true'
-        env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_CONTENT_ID: ${{ vars.NOTION_CONTENT_ID }}
-          NOTION_PUBLICATIONS_ID: ${{ vars.NOTION_PUBLICATIONS_ID }}
-        run: '"$RUNNER_TEMP/rcv-python/bin/python" scripts/publish.py --live'
-      - name: Check generated JavaScript
-        run: node --check dist/data.js
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: dist

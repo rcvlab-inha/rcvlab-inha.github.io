@@ -1,7 +1,7 @@
 "use strict";
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-// The optional cover view is a static rendering of the masthead for Notion.
+// The optional cover view shows the masthead by itself.
 const coverView = new URLSearchParams(location.search).get('view')==='cover';
 if(coverView)document.documentElement.classList.add('cover-view');
 const types = ['All',...new Set(publications.map(p=>p.type).filter(Boolean))];
@@ -28,12 +28,10 @@ function webLink(url){
     return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:'';
   }catch{return ''}
 }
-for(const item of $$('[data-site-link]')){
-  const key=item.dataset.siteLink;
-  const url=webLink(siteContent.links[key]||(key==='formula'?siteContent.links.home:''));
-  if(url){item.href=url;item.hidden=false}
+function localLink(hash,label){
+  const a=node('a','quiet',label);
+  a.href=hash;a.append(icon('arrow'));return a;
 }
-$('#people').hidden=!$('#people a[href]');
 const illustrated=publications.filter(p=>p.image);
 $('#latest-research').hidden=!publications.length;
 (illustrated.length?illustrated:publications).slice(0,3).forEach(p=>{
@@ -70,7 +68,7 @@ function paper(p,number){
   title.append(primary?link(primary,'',p.title):p.title);
   const authors=node('p','authors',p.authors.join(', '));
   for(const [name,url] of Object.entries(p.links||{})){
-    if(!webLink(url)||name==='Notion')continue;
+    if(!webLink(url))continue;
     const option=link(url,'',name);
     option.prepend(icon(name==='Generator code'?'github':name==='Code'?'code':name.startsWith('Video')?'video':name==='Project'?'out':'paper'));
     option.setAttribute('aria-label',option.textContent+' — '+p.title);
@@ -199,9 +197,11 @@ if(!siteContent.join.length){
 
 // Native dialog gives keyboard focus trapping and Escape-to-close.
 const viewer=$('#viewer'),photo=$('#photo'),gallery=$('#gallery');
-const frames=[];
+const albumFrames=[];
+let frames=albumFrames;
 let currentPhoto=0;
-function displayPhoto(index){
+function displayPhoto(index,collection=frames){
+  frames=collection;
   const count=frames.length;
   if(!count)return;
   currentPhoto=(index+count)%count;
@@ -238,7 +238,7 @@ for(const item of newest(siteContent.album)){
   if(item.summary)details.append(textBlock(item.summary));
   if(more)details.append(more);
   if(photos.length){
-    const frameIndex=frames.length;
+    const frameIndex=albumFrames.length;
     const button=node('button','photo-thumb'),cover=node('img');
     button.type='button';
     button.setAttribute('aria-label','Open '+item.title+' ('+photos.length+(photos.length===1?' photo)':' photos)'));
@@ -247,13 +247,105 @@ for(const item of newest(siteContent.album)){
     button.append(cover);
     const count=node('span','photo-count');
     count.append(icon('photos'),String(photos.length));button.append(count);
-    for(const image of photos)frames.push({group:item,image});
-    button.addEventListener('click',()=>displayPhoto(frameIndex));
+    for(const image of photos)albumFrames.push({group:item,image});
+    button.addEventListener('click',()=>displayPhoto(frameIndex,albumFrames));
     block.append(button);
   }
   block.append(details);gallery.append(block);
 }
 if(!gallery.childElementCount)gallery.append(emptySection('No photos have been published yet.','Explore our research','#research'));
+
+// Group people by their published role, preserving the directory order within each group.
+function personCard(person){
+  const card=node('article','person');
+  const portrait=node('img','portrait');
+  portrait.alt=person.name;portrait.loading='lazy';portrait.src=person.photo;
+  const info=node('div','person-info');
+  if(person.role)info.append(node('p','eyebrow',person.role));
+  const name=node(person.group==='Alumni'?'h2':'h3','',person.name);
+  if(person.degree)name.append(node('span','degree',person.degree));
+  info.append(name);
+  if(person.affiliation)info.append(node('p','affiliation',person.affiliation));
+  if(person.bio)info.append(textBlock(person.bio));
+  if(person.background)info.append(textBlock(person.background));
+  const links=node('div','person-links');
+  const scholar=detailLink(person.scholar,'Google Scholar');
+  if(scholar)links.append(scholar);
+  if(publications.some(p=>p.authors.includes(person.name))){
+    const papers=localLink('#publications?q='+encodeURIComponent(person.name),'Publications');
+    papers.setAttribute('aria-label','Publications by '+person.name);
+    links.append(papers);
+  }
+  if(links.childElementCount)info.append(links);
+  card.append(portrait,info);
+  return card;
+}
+const studentGroups=new Map();
+for(const person of directory.members){
+  if(person.group==='Faculty'){
+    $('#faculty').append(personCard(person));continue;
+  }
+  if(!studentGroups.has(person.group)){
+    const section=node('section','student-group'),grid=node('div','person-grid');
+    section.append(node('h2','',person.group),grid);
+    $('#students').append(section);
+    studentGroups.set(person.group,grid);
+  }
+  studentGroups.get(person.group).append(personCard(person));
+}
+for(const person of directory.alumni)$('#graduates').append(personCard(person));
+
+const monthYear=new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
+function period(project){
+  const label=month=>monthYear.format(new Date(month+'-01T00:00:00Z'));
+  return project.end?label(project.start)+' – '+label(project.end):'Since '+label(project.start);
+}
+function projectRow(project){
+  const row=node('article','project');
+  row.dataset.status=project.status;
+  const body=node('div','project-body'),meta=node('div','project-meta');
+  meta.append(node('span','project-status',project.status));
+  if(project.start)meta.append(node('span','',period(project)));
+  if(project.partners)meta.append(node('span','',project.partners));
+  body.append(meta,node('h2','',project.title));
+  if(/[가-힣]/.test(project.original)){
+    const original=node('p','project-original',project.original);original.lang='ko';body.append(original);
+  }
+  if(project.summary)body.append(textBlock(project.summary));
+  if(project.href)body.append(localLink(project.href,'Meet the team'));
+  row.append(body);
+  if(project.image){
+    const button=node('button','project-image'),img=node('img');
+    button.type='button';button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-label','Enlarge image for '+project.title);
+    img.loading='lazy';img.src=project.image;img.alt=project.title;
+    button.append(img,icon('searchicon'));
+    button.addEventListener('click',()=>displayPhoto(0,[{group:project,image:{src:project.image}}]));
+    row.append(button);
+  }
+  return row;
+}
+const projectRows=[];
+const projectFilters=['All','Ongoing','Completed'];
+for(const status of projectFilters.slice(1)){
+  for(const project of directory.projects.filter(p=>p.status===status)){
+    const row=projectRow(project);
+    $('#project-list').append(row);projectRows.push(row);
+  }
+}
+function filterProjects(status){
+  for(const row of projectRows)row.hidden=status!=='All'&&row.dataset.status!==status;
+  for(const button of $$('#project-filter button')){
+    button.setAttribute('aria-pressed',String(button.dataset.status===status));
+  }
+}
+for(const status of projectFilters){
+  const count=projectRows.filter(row=>status==='All'||row.dataset.status===status).length;
+  const button=node('button','',status);
+  button.type='button';button.dataset.status=status;button.append(node('span','',count));
+  button.addEventListener('click',()=>filterProjects(status));
+  $('#project-filter').append(button);
+}
 
 const burger=$('#burger'),nav=$('#nav');
 function closeMenu(){burger.setAttribute('aria-expanded','false');nav.classList.remove('open');$('#people').open=false}
@@ -270,7 +362,8 @@ document.addEventListener('keydown',e=>{
 });
 $('#to-top').addEventListener('click',e=>{e.preventDefault();window.scrollTo(0,0);$('.brand').focus({preventScroll:true})});
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
-const routeTitles={publications:'Publications',research:'Research',news:'News',album:'Album',join:'Join Us'};
+const routeTitles={members:'Members',alumni:'Alumni',projects:'Research Projects',formula:'RCV Formula',
+  publications:'Publications',research:'Research',news:'News',album:'Album',join:'Join Us'};
 function navigate(event){
   const [anchor,options='']=location.hash.slice(1).split('?');
   const page=!coverView&&Object.prototype.hasOwnProperty.call(routeTitles,anchor)?anchor:'home';
@@ -281,7 +374,9 @@ function navigate(event){
   $('#landing').hidden=!landing;
   for(const panel of $$('#main > section'))panel.hidden=panel.id!==page;
   document.title=(page==='home'?'':routeTitles[page]+' · ')+'RCV Lab · Inha University';
-  $$('nav [data-nav]').forEach(item=>item.dataset.nav===page?item.setAttribute('aria-current','page'):item.removeAttribute('aria-current'));
+  const active=page==='formula'?'projects':page;
+  $$('nav [data-nav]').forEach(item=>item.dataset.nav===active?item.setAttribute('aria-current',page===active?'page':'location'):item.removeAttribute('aria-current'));
+  if(page==='projects')filterProjects('All');
   if(browse){
     const params=new URLSearchParams(options);
     state.type=types.includes(params.get('type'))?params.get('type'):'All';

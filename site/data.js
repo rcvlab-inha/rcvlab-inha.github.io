@@ -349,11 +349,5 @@ const siteContent = {
       "summary": "로보틱스와 컴퓨터 비전에 관심 있는 학부연구생과 석·박사 과정 학생을 모집합니다. 이력서와 성적표를 첨부해 이메일로 지원해 주세요.",
       "url": ""
     }
-  ],
-  "links": {
-    "home": "https://rcv-inha.notion.site/webhome",
-    "members": "https://rcv-inha.notion.site/webhome#66b743c3c432401a8879ade576237364",
-    "alumni": "https://rcv-inha.notion.site/webhome#1b2c1d462c3580ad8a54fd708c243940",
-    "projects": "https://rcv-inha.notion.site/webhome#1ccc1d462c3580cfabc6e53b6b50562f"
-  }
+  ]
 };

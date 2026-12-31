@@ -29,15 +29,15 @@
     <button type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <nav id="nav" aria-label="Main">
       <a href="#home" data-nav="home">Home</a>
-      <details id="people" hidden><summary>People <svg><use href="#down"/></svg></summary>
+      <details id="people"><summary>People <svg><use href="#down"/></svg></summary>
         <div class="pop">
-          <a hidden data-site-link="members" target="_blank" rel="noopener noreferrer">Members <svg><use href="#out"/></svg></a>
-          <a hidden data-site-link="alumni" target="_blank" rel="noopener noreferrer">Alumni <svg><use href="#out"/></svg></a>
+          <a href="#members" data-nav="members">Members</a>
+          <a href="#alumni" data-nav="alumni">Alumni</a>
         </div>
       </details>
       <a href="#research" data-nav="research">Research</a>
       <a href="#publications" data-nav="publications">Publications</a>
-      <a hidden data-site-link="projects" target="_blank" rel="noopener noreferrer">Projects <svg><use href="#out"/></svg></a>
+      <a href="#projects" data-nav="projects">Projects</a>
       <a href="#news" data-nav="news">News</a>
       <a href="#album" data-nav="album">Album</a>
       <a class="github" href="https://github.com/rcvlab-inha/" target="_blank" rel="noopener noreferrer" aria-label="RCV Lab on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -74,7 +74,7 @@
     </section>
     <section class="topics" id="research">
       <div class="wrap">
-        <div class="section-title"><h2>Research Areas</h2><a hidden class="quiet" data-site-link="projects" target="_blank" rel="noopener noreferrer">Projects <svg><use href="#out"/></svg></a></div>
+        <div class="section-title"><h2>Research Areas</h2><a class="quiet" href="#projects">All projects <svg><use href="#arrow"/></svg></a></div>
         <div class="areas">
           <article><h3>3D Perception</h3><p>How can a robot combine camera images and LiDAR scans to recover the geometry of its surroundings?</p><a href="#publications?q=point%20cloud">Point cloud papers <svg><use href="#arrow"/></svg></a></article>
           <article><h3>Robot Navigation</h3><p>How can a robot learn which paths are safe to follow on unfamiliar terrain?</p><a href="#publications?q=traversability">Traversability papers <svg><use href="#arrow"/></svg></a></article>
@@ -87,6 +87,45 @@
       <a class="action" href="#join">How to apply <svg><use href="#arrow"/></svg></a>
     </section>
   </div>
+  <section id="members" hidden>
+    <div class="page-title"><div class="wrap"><h1>Members</h1></div></div>
+    <div class="wrap page-content">
+      <div class="directory-top"><h2>Faculty</h2><a class="quiet" href="#alumni">Alumni <svg><use href="#arrow"/></svg></a></div>
+      <div id="faculty"></div>
+      <div id="students"></div>
+    </div>
+  </section>
+  <section id="alumni" hidden>
+    <div class="page-title"><div class="wrap"><h1>Alumni</h1></div></div>
+    <div class="wrap page-content">
+      <div class="directory-top"><a class="quiet" href="#members">Current members <svg><use href="#arrow"/></svg></a></div>
+      <div id="graduates" class="person-grid"></div>
+    </div>
+  </section>
+  <section id="projects" hidden>
+    <div class="page-title"><div class="wrap"><h1>Research Projects</h1></div></div>
+    <div class="wrap page-content">
+      <div id="project-filter" role="group" aria-label="Filter projects by status"></div>
+      <div id="project-list"></div>
+    </div>
+  </section>
+  <section id="formula" hidden>
+    <div class="page-title"><div class="wrap"><h1>RCV Formula</h1></div></div>
+    <div class="wrap page-content">
+      <div class="formula-intro">
+        <div>
+          <p class="eyebrow">F1TENTH</p>
+          <h2>White &amp; Black DAMVI</h2>
+          <p class="summary-text">Our student team builds and tests autonomous driving systems on two 1/10-scale race cars. We call them White and Black DAMVI, short for Dynamic Autonomous Mobility Vision-based by Inha.</p>
+          <a class="action" href="#join">Join the team <svg><use href="#arrow"/></svg></a>
+        </div>
+        <img src="assets/formula/damvi.png" width="1092" height="850" alt="White and Black DAMVI, seen from above" loading="lazy">
+      </div>
+      <figure><img src="assets/formula/vehicles.png" width="2650" height="724" alt="LiDAR units mounted at the front of the two cars" loading="lazy"><figcaption>Onboard LiDAR and computing hardware</figcaption></figure>
+      <figure><img src="assets/formula/course.jpg" width="4032" height="3024" alt="The RCV Formula team’s indoor driving course" loading="lazy"><figcaption>F1TENTH test course</figcaption></figure>
+      <a class="quiet" href="#projects">All projects <svg><use href="#arrow"/></svg></a>
+    </div>
+  </section>
   <section id="news" hidden>
     <div class="page-title"><div class="wrap"><h1>News</h1></div></div>
     <div id="bulletins" class="wrap page-content"></div>
@@ -109,7 +148,7 @@
           <address>21999, #310/#322, INHA UNIVERSITY,<br>36, Gaetbeol-ro, Yeonsu-gu, Incheon,<br>Republic of Korea</address>
         </div>
         <div class="team"><h2>Student Teams</h2>
-          <a hidden data-site-link="formula" target="_blank" rel="noopener noreferrer">RCV Formula <svg><use href="#out"/></svg></a>
+          <a href="#formula">RCV Formula <svg><use href="#arrow"/></svg></a>
           <a href="https://inha-united.github.io/Home2026/#about" target="_blank" rel="noopener noreferrer">Inha United atHome <svg><use href="#out"/></svg></a>
           <span>Inha United Soccer</span>
         </div>
@@ -146,11 +185,13 @@
 <footer>
   <div class="wrap foot"><div><b>Robotics and Computer Vision Lab</b><p>Inha University · Incheon, Republic of Korea</p></div>
   <div><a class="github" href="https://github.com/rcvlab-inha/" target="_blank" rel="noopener noreferrer" aria-label="RCV Lab on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
-  <a hidden data-site-link="home" target="_blank" rel="noopener noreferrer">Notion <svg><use href="#out"/></svg></a>
+  <a href="#members">Members</a>
+  <a href="#projects">Projects</a>
   <a href="#join">Contact</a>
   <a href="#top" id="to-top">Back to top ↑</a></div></div>
 </footer>
 <script src="data.js"></script>
+<script src="directory.js"></script>
 <script src="app.js"></script>
 <script id="github-mark-license" type="text/plain">
 GitHub mark from Primer Octicons
