@@ -158,6 +158,9 @@ footer{border-top:4px solid var(--orange);background:var(--ink);color:#f4e3d8;fo
 .news-entry h2,.album-item h2{font-size:clamp(20px,1.85vw,27px);line-height:1.38;overflow-wrap:anywhere;letter-spacing:-.028em}
 .news-entry svg{color:var(--accent);width:.8em;height:.8em;vertical-align:baseline;margin-left:4px}
 .news-entry a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.16em}
+.news-sources{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;color:var(--accent);font-weight:600;font-size:13px;line-height:1.7}
+.news-sources a{display:inline-flex;align-items:center;min-height:26px}
+.news-sources svg{width:.88em;height:.88em}
 .summary-text{font-size:16px;color:var(--muted);line-height:1.72;max-width:78ch;margin-top:10px;overflow-wrap:anywhere;white-space:pre-line}
 #headlines .news-entry{padding:16px 0}
 #headlines .date{padding-top:1px}

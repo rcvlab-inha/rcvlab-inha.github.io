@@ -169,13 +169,14 @@ $('#q').addEventListener('input',e=>{state.q=e.target.value;results(true)});
 // The content file contains only fields selected for public display.
 // Journal issues and research illustrations are dated by month.
 const dateFormat=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
-function dateLabel(value){
+const pressDateFormat=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+function dateLabel(value,showDay=false){
   const stamp=String(value||'').slice(0,10);
   if(!stamp)return node('span','date');
   const date=new Date(stamp+'T00:00:00Z');
   if(Number.isNaN(date.valueOf()))return node('span','date',stamp);
-  const label=node('time','date',dateFormat.format(date));
-  label.dateTime=stamp.slice(0,7);
+  const label=node('time','date',(showDay?pressDateFormat:dateFormat).format(date));
+  label.dateTime=showDay?stamp:stamp.slice(0,7);
   return label;
 }
 function textBlock(value){
@@ -202,13 +203,27 @@ function newsRow(entry,compact){
   const dest=webLink(entry.url);
   if(dest){
     const a=link(dest,'',entry.title);
-    a.append(' ',icon('out'));heading.append(a);
+    // Keep the external link icon with the last word on narrow screens.
+    a.append('\u2060',icon('out'));heading.append(a);
   }else if(compact){
     const a=node('a','',entry.title);a.href='#news';heading.append(a);
   }else heading.textContent=entry.title;
   column.append(heading);
   if(!compact&&entry.summary)column.append(textBlock(entry.summary));
-  row.append(dateLabel(entry.date),column);
+  if(!compact&&entry.source){
+    const sources=node('div','news-sources');
+    for(const [name,raw] of Object.entries({[entry.source]:dest,...entry.links})){
+      const url=webLink(raw);
+      if(!url)continue;
+      const a=link(url,'',name);
+      if(/[가-힣]/.test(name))a.lang='ko';
+      a.setAttribute('aria-label',name+' — '+entry.title);
+      a.append(icon('out'));
+      sources.append(a);
+    }
+    column.append(sources);
+  }
+  row.append(dateLabel(entry.date,Boolean(entry.source)),column);
   return row;
 }
 function newest(items){

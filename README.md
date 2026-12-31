@@ -25,6 +25,8 @@ Set `scope` to `Domestic` for [Korean journals and conferences](https://rcvlab-i
 
 Link to the article under `links.Paper` or to the official conference schedule under `links.Program`. When using an original explanatory graphic, label it “Concept illustration” and set `illustration` to `true`. The homepage highlights the latest three papers with research figures.
 
+For press coverage, add one entry per story to `siteContent.news` in `site/data.js`. Give it a short `title`, an original `summary`, the outlet name in `source`, the article `url` and its publication `date` in `YYYY-MM-DD` format. For other coverage of the same event, add outlet names and URLs to that entry’s optional `links` object. The News page shows exact dates for press coverage and month and year for lab announcements. The three newest stories also appear on the homepage.
+
 The repository and its history are public. Only commit material cleared for public release. Check photo permissions and strip private metadata before uploading.
 
 ## Preview and publish

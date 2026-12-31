@@ -710,16 +710,107 @@ const publications = [
 const siteContent = {
   "news": [
     {
+      "title": "Three robots build one map without sharing every scan",
+      "date": "2026-12-31",
+      "summary": "Inha professors Seung-Woo Ko and Inwook Shim worked with Yonsei researchers to combine maps from three robots. The robots shared detailed LiDAR scans only when they appeared to have seen the same place. The team demonstrated the system at an AI-RAN Alliance meeting and IEEE GLOBECOM 2026.",
+      "url": "https://www.incheonnews.com/news/articleView.html?idxno=445092",
+      "source": "Incheon News",
+      "links": {
+        "유니메이트알파": "https://www.unimatea.co.kr/news/articleView.html?idxno=18217"
+      }
+    },
+    {
+      "title": "Prof. Inwook Shim receives Incheon mayoral commendation",
+      "date": "2026-12-30",
+      "summary": "The City of Incheon recognized Prof. Shim for his contributions to the local robotics industry at the Incheon Robot Industry Conference on December 14.",
+      "url": "https://www.news1.kr/local/incheon/6402827",
+      "source": "News1",
+      "links": {
+        "Inha News": "https://www.inha.ac.kr/bbs/kr/11/46619/artclView.do?layout=unknown",
+        "Aju Business Daily": "https://www.ajunews.com/view/20261230110727611"
+      }
+    },
+    {
+      "title": "Inha hosts IEEE SSRR 2026 in Songdo",
+      "date": "2026-11-12",
+      "summary": "Profs. Inwook Shim and Younggun Cho served as local arrangements co-chairs for the IEEE International Symposium on Safety, Security, and Rescue Robotics. The program included rescue robot demonstrations and a workshop on standard tests for ground and aerial robots.",
+      "url": "https://www.dailyincheon.com/news/36915",
+      "source": "Daily Incheon",
+      "links": {
+        "Inha News": "https://www.inha.ac.kr/bbs/kr/11/46125/artclView.do?layout=unknown"
+      }
+    },
+    {
       "title": "Evaluating inspection robots in aircraft hangars",
       "date": "2026-10-31",
       "summary": "Our paper on estimating the driving trajectories of aircraft inspection robots using cameras and LiDAR appeared in the October issue of the Journal of Institute of Control, Robotics and Systems.",
       "url": "https://doi.org/10.5302/J.ICROS.2026.26.0176"
     },
     {
+      "title": "How Inha United prepared for five-a-side robot soccer",
+      "date": "2026-08-24",
+      "summary": "At the World Humanoid Robot Games in Beijing, Prof. Inwook Shim discussed the move from three-a-side to five-a-side soccer. He explained why he asked the team to eliminate the pause between walking and kicking.",
+      "url": "https://www.nocutnews.co.kr/news/6566591",
+      "source": "CBS NoCut News",
+      "links": {
+        "Newsis": "https://www.newsis.com/view/NISX20260823_0003759106"
+      }
+    },
+    {
       "title": "SyNeT appears in IEEE Robotics and Automation Letters",
       "date": "2026-08-01",
       "summary": "SyNeT introduces synthetic obstacles into outdoor scenes to teach robots which terrain to avoid. The August issue features the paper, and the project page includes demonstrations and code.",
       "url": "https://rcvlab-inha.github.io/SyNeT.github.io/"
+    },
+    {
+      "title": "Inha United places fourth in RoboCup@Home on its debut",
+      "date": "2026-07-08",
+      "summary": "Inha United finished fourth in RoboCup@Home and ninth overall in robot soccer at RoboCup 2026 in Incheon. Prof. Inwook Shim was one of four faculty advisors to the team of 14 students.",
+      "url": "https://www.newsis.com/view/NISX20260708_0003700971",
+      "source": "Newsis",
+      "links": {
+        "Inha News": "https://www.inha.ac.kr/bbs/kr/11/44665/artclView.do?layout=unknown"
+      }
+    },
+    {
+      "title": "Cooperative driving project wins an Excellence Award",
+      "date": "2025-11-19",
+      "summary": "Jaejun Lee from Prof. Inwook Shim’s lab and Minchan Ahn from Prof. Jangwoo Kwon’s lab won an Excellence Award in an industry–university project competition. Their platform uses vehicle-to-vehicle communication to coordinate lane changes and emergency maneuvers.",
+      "url": "https://dhnews.co.kr/news/view/1065579910168451",
+      "source": "대학저널",
+      "links": {
+        "Inha News": "https://www.inha.ac.kr/bbs/kr/11/42343/artclView.do?layout=unknown"
+      }
+    },
+    {
+      "title": "NeuRoRAN receives three years of research funding",
+      "date": "2025-06-30",
+      "summary": "Prof. Inwook Shim joined Prof. Seung-Woo Ko’s team to study how AI-enabled radio networks can allocate computing resources to robots with minimal delay. The team secured KRW 1.5 billion over three years through the Global Basic Research Laboratory program.",
+      "url": "https://www.newsis.com/view/NISX20250630_0003232464",
+      "source": "Newsis",
+      "links": {
+        "Inha News": "https://www.inha.ac.kr/bbs/kr/11/40825/artclView.do?layout=unknown"
+      }
+    },
+    {
+      "title": "Learning how photographers edit black-and-white images",
+      "date": "2024-04-15",
+      "summary": "Seunghyun Shin of GIST led a study with Prof. Inwook Shim and colleagues on how to reproduce a photographer’s editing style. Three professionals each converted 5,000 color photographs to black and white for the project.",
+      "url": "https://www.newsis.com/view/NISX20240415_0002699064",
+      "source": "Newsis",
+      "links": {
+        "Financial News": "https://www.fnnews.com/news/202404151235190111"
+      }
+    },
+    {
+      "title": "Student team earns an award for virtual autonomous driving",
+      "date": "2023-02-27",
+      "summary": "A five-student team advised by Prof. Inwook Shim won an Encouragement Award in the Future Vehicle Consortium’s winter competition. The challenge was to navigate simulated roads while recognizing obstacles and traffic lights.",
+      "url": "https://www.newsis.com/view/NISX20230227_0002207173",
+      "source": "Newsis",
+      "links": {
+        "Inha News": "https://www.inha.ac.kr/bbs/kr/11/33590/artclView.do?layout=unknown"
+      }
     }
   ],
   "album": [
