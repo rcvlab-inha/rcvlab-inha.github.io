@@ -151,19 +151,31 @@ footer{border-top:4px solid var(--orange);background:var(--ink);color:#f4e3d8;fo
 /* News and lab updates */
 .page-content{padding:clamp(35px,4vw,64px) 0 clamp(55px,7vw,104px)}
 #latest-news{padding:0 0 clamp(45px,5vw,80px)}
-.news-entry{display:grid;grid-template-columns:clamp(132px,14vw,195px) minmax(0,1fr);gap:22px;padding:29px 0 33px;border-bottom:1px solid var(--line)}
+.news-entry{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:clamp(24px,3vw,44px);padding:30px 0;border-bottom:1px solid var(--line)}
 .news-entry:first-child{padding-top:0}
 .date{display:block;color:var(--accent);font-size:14px;line-height:1.65;font-weight:600;font-variant-numeric:tabular-nums}
-.news-entry .date{padding-top:4px}
+.news-entry .date{margin-bottom:6px}
 .news-entry h2,.album-item h2{font-size:clamp(20px,1.85vw,27px);line-height:1.38;overflow-wrap:anywhere;letter-spacing:-.028em}
-.news-entry svg{color:var(--accent);width:.8em;height:.8em;vertical-align:baseline;margin-left:4px}
+.news-entry a svg{color:var(--accent);width:.8em;height:.8em;vertical-align:baseline;margin-left:4px}
+.news-entry .with-arrow{white-space:nowrap}
+.news-photo{display:grid;position:relative;place-items:center;width:100%;aspect-ratio:1.6;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:white;cursor:zoom-in}
+.news-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.news-photo img[data-focus]{object-fit:cover}
+.news-photo img[data-focus="bottom"]{object-position:50% 83%}
+.news-photo svg,.news-illustration{position:absolute;bottom:8px;background:#251811cc;color:white}
+.news-photo svg{right:8px;width:28px;height:28px;padding:6px;border-radius:50%}
+.news-photo:is(:hover,:focus-visible){border-color:var(--orange)}
+.news-photo:is(:hover,:focus-visible) svg{background:var(--orange-deep)}
+.news-illustration{left:8px;border-radius:4px;font-size:11px;font-weight:550;padding:2px 7px}
 .news-entry a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.16em}
 .news-sources{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;color:var(--accent);font-weight:600;font-size:13px;line-height:1.7}
 .news-sources a{display:inline-flex;align-items:center;min-height:26px}
 .news-sources svg{width:.88em;height:.88em}
 .summary-text{font-size:16px;color:var(--muted);line-height:1.72;max-width:78ch;margin-top:10px;overflow-wrap:anywhere;white-space:pre-line}
-#headlines .news-entry{padding:16px 0}
-#headlines .date{padding-top:1px}
+#headlines .news-entry{grid-template-columns:clamp(118px,13vw,168px) minmax(0,1fr);gap:clamp(16px,2.2vw,32px);padding:18px 0}
+#headlines .date{margin-bottom:3px}
+#headlines .news-photo{border-radius:6px}
+#headlines .news-photo svg{width:21px;height:21px;right:4px;bottom:4px;padding:4px}
 #headlines .news-entry:first-child{border-top:2px solid var(--orange)}
 #headlines h3{font-size:clamp(16px,1.42vw,20px);line-height:1.45;letter-spacing:-.022em;font-weight:570}
 .empty-section{display:flex;flex-direction:column;align-items:flex-start;gap:15px;font-size:18px;color:var(--muted)}
@@ -202,6 +214,8 @@ body:has(#viewer[open]){overflow:hidden}
 #viewer figcaption{display:grid;gap:4px;padding:16px 20px 20px;line-height:1.45;overflow-wrap:anywhere}
 #photo-caption{font-size:14px;color:#eddcd0}
 #photo-caption:empty{display:none}
+.photo-credit{display:block;width:fit-content;margin-top:6px;font-size:13px;color:#ffc59e}
+a.photo-credit{text-decoration:underline;text-underline-offset:3px}
 #prev-photo,#next-photo{position:absolute;top:47%;transform:translateY(-50%);left:14px}
 #prev-photo svg{transform:rotate(180deg)}
 #next-photo{left:auto;right:14px}
@@ -232,7 +246,12 @@ body:has(#viewer[open]){overflow:hidden}
 @media(max-width:740px){
   .join-content{grid-template-columns:1fr;gap:40px}
   .album-item:only-child{grid-template-columns:1fr;gap:20px}
-  .news-entry{grid-template-columns:1fr;gap:6px;padding:24px 0}
+  .news-entry{grid-template-columns:1fr;gap:14px;padding:24px 0}
+  #bulletins .news-photo{max-width:520px;justify-self:center}
+  #headlines .news-entry{grid-template-columns:clamp(90px,27vw,132px) minmax(0,1fr);gap:14px}
+  #headlines .news-photo svg{display:none}
+  #headlines h3{font-size:15px}
+  #headlines .news-illustration{display:none}
   .news-entry .date{font-size:13px;padding-top:0}
   .visit{align-items:flex-start;flex-direction:column}
 }

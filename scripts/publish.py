@@ -90,8 +90,22 @@ def check_data(value, files, ids, field=""):
     elif isinstance(value, str) and value:
         if field in {"photo", "image", "preview", "src"} and value not in files:
             raise ValueError("Missing local image in public data")
-        if field in {"url", "href", "link", "links"} or re.match(r"^\w+://|^assets/|^javascript:|^data:", value, re.I):
+        if field in {"url", "href", "link", "links", "crediturl"} or re.match(r"^\w+://|^assets/|^javascript:|^data:", value, re.I):
             check_link(value, files, ids)
+
+
+def check_image(item, files, kind):
+    if "illustration" in item and not isinstance(item["illustration"], bool):
+        raise ValueError(f"Expected a boolean illustration flag for {item['title']}")
+    image = item.get("image")
+    for asset in (image, item.get("preview", image)):
+        if (not isinstance(asset, str) or not asset.startswith("assets/") or asset not in files
+                or files[asset].suffix.lower() not in IMAGES or not files[asset].stat().st_size):
+            raise ValueError(f"Expected a local {kind} image for {item['title']}")
+    alt = item.get("alt")
+    if (not isinstance(alt, str) or not any(char.isalnum() for char in alt)
+            or alt.strip() in {image, files[image].name}):
+        raise ValueError(f"Describe the {kind} image in alt text for {item['title']}")
 
 
 def validate(files):
@@ -147,20 +161,19 @@ def validate(files):
             if (not isinstance(authors, list) or len(authors) != len(paper.get("authors", []))
                     or not all(isinstance(name, str) and name.strip() for name in authors)):
                 raise ValueError(f"Check alternate authors for {paper['title']}")
-        if "illustration" in paper and not isinstance(paper["illustration"], bool):
-            raise ValueError(f"Expected a boolean illustration flag for {paper['title']}")
-        image = paper.get("image")
-        for asset in (image, paper.get("preview", image)):
-            if (not isinstance(asset, str) or not asset.startswith("assets/") or asset not in files
-                    or files[asset].suffix.lower() not in IMAGES or not files[asset].stat().st_size):
-                raise ValueError(f"Expected a local publication image for {paper['title']}")
-        alt = paper.get("alt")
-        if (not isinstance(alt, str) or not any(char.isalnum() for char in alt)
-                or alt.strip() in {image, files[image].name}):
-            raise ValueError(f"Describe the publication image in alt text for {paper['title']}")
+        check_image(paper, files, "publication")
     for name in ("news", "album", "join"):
         if not isinstance(content[name], list):
             raise ValueError(f"Expected a list of {name} entries")
+    for story in content["news"]:
+        check_image(story, files, "news")
+        if "imageFocus" in story and story["imageFocus"] not in ("center", "bottom"):
+            raise ValueError("Invalid news image focus")
+        if not isinstance(story.get("credit"), str) or not story["credit"].strip():
+            raise ValueError("Missing news image credit")
+        if "creditUrl" in story and (not isinstance(story["creditUrl"], str)
+                                    or not story["creditUrl"].startswith("https://")):
+            raise ValueError("Expected an HTTPS image credit URL")
     for name in ("members", "alumni", "projects"):
         if not isinstance(directory[name], list):
             raise ValueError(f"Expected a list of {name} entries")

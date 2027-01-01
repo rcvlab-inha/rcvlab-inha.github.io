@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc">
+  <title id="title">Driving through a simulated intersection</title>
+  <desc id="desc">An orange autonomous car follows a curved route through a virtual street. Detection brackets mark the traffic lights and a cone ahead.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#86d0d6"/><stop offset="1" stop-color="#fff4d9"/>
+    </linearGradient>
+    <linearGradient id="asphalt" x2="0.12" y2="1">
+      <stop stop-color="#577886"/><stop offset=".45" stop-color="#354e64"/><stop offset="1" stop-color="#142b43"/>
+    </linearGradient>
+    <linearGradient id="route" x2="0" y2="1">
+      <stop stop-color="#52f7d3" stop-opacity=".11"/><stop offset=".54" stop-color="#4be7c7" stop-opacity=".37"/><stop offset="1" stop-color="#30b5bc" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="paint" x2="0" y2="1">
+      <stop stop-color="#ffc372"/><stop offset=".25" stop-color="#ff8a2e"/><stop offset=".67" stop-color="#fc6618"/><stop offset="1" stop-color="#ba390e"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".5" y2=".9">
+      <stop stop-color="#749aa5"/><stop offset=".52" stop-color="#35556a"/><stop offset="1" stop-color="#182f44"/>
+    </linearGradient>
+    <linearGradient id="cone" x2="1" y2="0">
+      <stop stop-color="#dc4510"/><stop offset=".44" stop-color="#ff9039"/><stop offset="1" stop-color="#ec4b16"/>
+    </linearGradient>
+    <g id="tree">
+      <path d="M-6 0l2-91h9L7 0z" fill="#4a6c66"/>
+      <path d="M-4-171c26-1 49 38 49 79 0 25-14 43-45 43s-45-19-45-44c0-40 22-77 41-78" fill="#3a998a"/>
+      <path d="M-33-61c35 11 59-47 43-105 22 12 35 48 35 74 0 24-13 43-45 43-16 0-27-4-33-12" fill="#207977"/>
+      <path d="M-24-128q-8 16-8 33" fill="none" stroke="#8cd0a4" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g id="lamp">
+      <path d="M0 0v-204q0-13 15-13h58" fill="none" stroke="#30536a" stroke-width="6"/>
+      <rect x="47" y="-222" width="50" height="11" rx="4" fill="#1b364a"/>
+    </g>
+    <g id="pylon">
+      <ellipse cy="7" rx="60" ry="11" fill="#0d253a" opacity=".48"/>
+      <path d="M-31-16h62L45-2v8h-90v-8z" fill="#182e41"/>
+      <path d="M-31-18h62L45-2h-90z" fill="#ff8a2e"/>
+      <path d="M-30-9L-6-97H6L30-9Q0 1-30-9" fill="url(#cone)"/>
+      <path d="M-14-67q14 3 28 0l5 19q-19 4-38 0zM-23-33q23 5 46 0l3 12q-26 7-52 0z" fill="#fff3d9"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v286H0z"/>
+  <circle cx="767" cy="90" r="57" fill="#fff2c9"/>
+  <path d="M269 67h119m-66-16h94m402-5h91" stroke="#fff9e7" stroke-width="8" opacity=".73" stroke-linecap="round"/>
+  <!-- Distant buildings and the far side of the intersection. -->
+  <path fill="#9ebfbc" d="M0 256V87h228v89h75v-38h105v38h68v-48h73v81h38v-42h79v29h66v-71h94v42h164V92h210v164z"/>
+  <path fill="#c4dace" d="M293 244v-56h42v-28h49v84zm131 0v-43h44v-60h19v103zm167 0v-55h32v-8h29v64zm106-2v-89h61v89z"/>
+  <path fill="#fcf1d9" d="M0 0h161v237H0zM153 107h106v138H153zM914 80h96v168h-96zM1008 13h192v227h-192z"/>
+  <path fill="#c5d3c5" d="M161 0l69 46v182l-69 9zM259 107l46 24v112l-46 2zm655-27l-60 31v129l60 8zm94-67l-58 38v171l58 18z"/>
+  <path d="M0 27h134M0 70h134M0 113h134M0 156h134m31-26h73m-73 36h73m803-120h159m-159 42h159m-159 42h159m-159 42h159" stroke="#79a8aa" stroke-width="19"/>
+  <path d="M0 246l305-28h450l445 24v43H0z" fill="#9ac9ae"/>
+  <path d="M478 218h103l74 53H402z" fill="#65858a"/>
+  <path d="M479 218l-55 53m157-53l53 53" stroke="#f1e9d0" stroke-width="4"/>
+  <path d="M530 222v6m0 7v10m0 8v15" stroke="#ffffec" stroke-width="4"/>
+  <use xlink:href="#tree" transform="translate(417 245) scale(.34)"/>
+  <use xlink:href="#tree" transform="translate(366 248) scale(.53)"/>
+  <use xlink:href="#tree" transform="translate(291 249) scale(.68)"/>
+  <use xlink:href="#tree" transform="translate(206 249) scale(.89)"/>
+  <use xlink:href="#tree" transform="translate(640 240) scale(.32)"/>
+  <use xlink:href="#tree" transform="translate(691 245) scale(.49)"/>
+  <use xlink:href="#tree" transform="translate(794 254) scale(.76)"/>
+  <use xlink:href="#tree" transform="translate(883 257) scale(.83)"/>
+  <use xlink:href="#tree" transform="translate(1008 257) scale(1.17)"/>
+  <use xlink:href="#lamp" transform="translate(281 256) scale(.76)"/>
+  <use xlink:href="#lamp" transform="translate(401 243) scale(.45)"/>
+  <use xlink:href="#lamp" transform="translate(668 243) scale(-.44 .44)"/>
+  <path d="M0 254h1200v496H0z" fill="url(#asphalt)"/>
+  <path d="M0 254h395m278 0h527" stroke="#f0e7cd" stroke-width="9"/>
+  <path d="M0 295h185m42 0h64m518 0h110m49 0h232" stroke="#e0e8e0" stroke-width="5"/>
+  <path d="M0 349h227L0 506zm1200 0H850l350 254z" fill="#d6e2d5"/>
+  <path d="M0 344h225L0 478zm1200 0H860l340 230z" fill="#98c5aa"/>
+  <path d="M0 350h219L0 497m1200-147H859l341 245" stroke="#fff0cf" stroke-width="11" fill="none" stroke-linejoin="round"/>
+  <path d="M0 384h124m930 27h146" stroke="#629f8a" stroke-width="4"/>
+  <use xlink:href="#tree" transform="translate(46 378) scale(1.82)"/>
+  <use xlink:href="#tree" transform="translate(1138 404) scale(2.18)"/>
+  <use xlink:href="#tree" transform="translate(1040 357) scale(1.08)"/>
+  <use xlink:href="#lamp" transform="translate(152 357) scale(1.25)"/>
+  <!-- Signal gantry and camera detection corners. -->
+  <path d="M961 366V82H484" fill="none" stroke="#183447" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M960 134l-84-54" stroke="#183447" stroke-width="10"/>
+  <path d="M960 365V82H484" fill="none" stroke="#4f7282" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="945" y="343" width="32" height="27" rx="4" fill="#243c51"/>
+  <path d="M503 89v18m117-18v18" stroke="#192d40" stroke-width="10"/>
+  <rect x="473" y="102" width="177" height="71" rx="13" fill="#10283d"/>
+  <g stroke="#466372" stroke-width="3">
+    <circle cx="506" cy="137" r="20" fill="#825556"/>
+    <circle cx="561" cy="137" r="20" fill="#827053"/>
+    <circle cx="616" cy="137" r="20" fill="#5dffd9"/>
+  </g>
+  <circle cx="616" cy="137" r="26" fill="#53ffd2" opacity=".25"/>
+  <circle cx="616" cy="137" r="13" fill="#bcffe4"/>
+  <path d="M482 89h-23v21m204 0V89h-23M459 164v21h23m158 0h23v-21" stroke="#087d7f" stroke-width="5" fill="none"/>
+  <!-- Foreground road and zebra crossing. -->
+  <path d="M0 516l229-154m610 0l361 255" stroke="#ffb65f" stroke-width="6"/>
+  <path d="M209 371h31l-27 24h-36zm60 0h31l-21 24h-36zm60 0h31l-15 24h-36zm60 0h31l-9 24h-36zm60 0h31l-3 24h-36zm60 0h31l3 24h-36zm60 0h31l9 24h-36zm60 0h31l15 24h-36zm60 0h31l21 24h-36zm60 0h31l27 24h-36zm60 0h31l33 24h-36z" fill="#e5ede3"/>
+  <path d="M141 425h761l12 8H129z" fill="#e5ede3"/>
+  <path fill="#d8e5e5" d="M321 453h11l-35 44h-14zm-73 90h16l-73 92h-21zM108 710h25l-28 40H74zm599-257h11l33 44h-14zm62 90h16l68 92h-21zm111 167h26l29 40h-29z"/>
+  <path d="M354 750l75-281q30-115 51-153c15-25 21-43 35-72h31q15 43-5 100c-10 29 13 68 58 125l123 281z" fill="url(#route)"/>
+  <path d="M491 515C451 382 513 334 530 265" fill="none" stroke="#50e5ca" stroke-width="12" stroke-linecap="round"/>
+  <path d="M500 287l34-35 16 42-23-11z" fill="#58f8d3"/>
+  <path d="M490 516C450 380 514 334 530 269" fill="none" stroke="#c0ffec" stroke-width="3.5"/>
+  <use xlink:href="#pylon" transform="translate(833 496) scale(1.12)"/>
+  <rect x="760" y="375" width="147" height="144" fill="#ff9959" opacity=".07"/>
+  <path d="M790 375h-30v28m117-28h30v28M760 491v28h30m87 0h30v-28" fill="none" stroke="#ffad59" stroke-width="6"/>
+  <!-- Rear view of the autonomous vehicle. -->
+  <g transform="translate(514 0)">
+    <ellipse cy="687" rx="262" ry="37" fill="#0b1c2b" opacity=".6"/>
+    <path d="M-177 570h50v111q0 13-12 13h-31q-12 0-12-13zm354 0h-50v111q0 13 12 13h31q12 0 12-13z" fill="#101e30"/>
+    <path d="M-153 538l-31-19-23 1q-13 4-8 19l23 8h45m300-9 31-19 23 1q13 4 8 19l-23 8h-45" fill="#ff8030" stroke="#182e43" stroke-width="6"/>
+    <path d="M-191 591q0-28 26-52l36-67q9-18 38-21q90-9 182 0q29 3 38 21l36 67q26 24 26 52l-4 60q-1 18-26 20H-161q-25-2-26-20z" fill="url(#paint)" stroke="#162d40" stroke-width="6"/>
+    <path d="M-145 534l30-60q5-8 20-10q95-8 190 0 15 2 20 10l30 60q-143 8-290 0" fill="url(#glass)" stroke="#142c42" stroke-width="6"/>
+    <path d="M-107 475l-22 48 99-55-54 2zM6 531l83-61 16 3-74 58z" fill="#a9e1dd" opacity=".21"/>
+    <path d="M-164 546q163 14 328 0" stroke="#ffc168" fill="none" stroke-width="7"/>
+    <path d="M-181 558l57 16H124l57-16-4 28-59 11H-118l-59-11z" fill="#482c30"/>
+    <path d="M-175 566l53 15h52m245-15-53 15H70" fill="none" stroke="#ff5334" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M-174 563l53 14h44m251-14-53 14H77" fill="none" stroke="#ffce8a" stroke-width="4"/>
+    <path d="M-180 632l36 4 37 15h214l37-15 36-4v24l-16 12h-328l-16-12z" fill="#173249"/>
+    <path d="M-138 663h276" stroke="#608492" stroke-width="4"/>
+    <rect x="-50" y="605" width="100" height="28" rx="5" fill="#a54221"/>
+    <rect x="-44" y="607" width="88" height="21" rx="3" fill="#f4e9d4"/>
+    <path d="M-47 445h94l-6-11h-82z" fill="#20384b"/>
+    <rect x="-30" y="412" width="60" height="25" rx="6" fill="#183548"/>
+    <path d="M-29 424h58" stroke="#3dd3c0" stroke-width="8"/>
+    <path d="M-20 414h38" stroke="#c1e2d7" stroke-width="4"/>
+  </g>
+</svg>

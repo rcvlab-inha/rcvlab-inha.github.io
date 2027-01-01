@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Two vehicles coordinate a lane change</title>
+  <desc id="desc">An overhead view of an orange car exchanging a wireless signal with a teal car as it prepares to merge left around a road barrier.</desc>
+  <defs>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#20384f"/><stop offset=".5" stop-color="#374f67"/><stop offset="1" stop-color="#213950"/>
+    </linearGradient>
+    <linearGradient id="orange" x2="0" y2="1">
+      <stop stop-color="#d95517"/><stop offset=".16" stop-color="#ff9e49"/><stop offset=".45" stop-color="#ff8134"/><stop offset=".85" stop-color="#fb6319"/><stop offset="1" stop-color="#bb4310"/>
+    </linearGradient>
+    <linearGradient id="teal" x2="0" y2="1">
+      <stop stop-color="#177d81"/><stop offset=".16" stop-color="#68dac8"/><stop offset=".45" stop-color="#34bfaf"/><stop offset=".85" stop-color="#20a99d"/><stop offset="1" stop-color="#0b6f75"/>
+    </linearGradient>
+    <linearGradient id="window" x2=".58" y2=".88">
+      <stop stop-color="#223b4d"/><stop offset=".55" stop-color="#4c7385"/><stop offset=".6" stop-color="#3a6173"/><stop offset="1" stop-color="#152e47"/>
+    </linearGradient>
+    <pattern id="paving" width="84" height="64" patternUnits="userSpaceOnUse">
+      <rect width="84" height="64" fill="#eae8d4"/>
+      <path d="M1 0v64" stroke="#c4cbbc" stroke-width="3"/>
+    </pattern>
+    <g id="tree">
+      <ellipse cx="11" cy="15" rx="61" ry="58" fill="#276f68" opacity=".28"/>
+      <circle r="61" fill="#267d74"/>
+      <path d="M-55 26A61 61 0 1 1 48-38Q55 7-6 33Q-27 38-55 26" fill="#439c86"/>
+      <path d="M-52-5q4-40 45-43" fill="none" stroke="#7fc6a0" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <!-- Both cars face right. -->
+    <g id="car">
+      <rect x="-142" y="-60" width="296" height="146" rx="47" fill="#081e32" opacity=".43"/>
+      <path d="M-130-48q5-20 40-20H73q48 0 61 18 12 16 11 50 1 34-11 50-13 18-61 18H-90q-35 0-40-20-10-20-10-48t10-48z" stroke="#112b41" stroke-width="6"/>
+      <path d="M27-58l4-22 8-4q10 1 11 29M27 58l4 22 8 4q10-1 11-29" stroke="#142b40" stroke-width="5"/>
+      <path d="M-124-40q9-16 36-16H83q22 0 37 11M-122 41q10 15 32 15H83q22 0 37-11" fill="none" stroke="#fff9dd" opacity=".54" stroke-width="4"/>
+      <path d="M-105-40l46-13h72l46 9q22 44 0 88l-46 9h-72l-46-13q-11-40 0-80z" fill="url(#window)" stroke="#102a40" stroke-width="5"/>
+      <path d="M-72-40l-21 3-10 33m131-44 18 4 19 41-7 22z" fill="#96c7ce" opacity=".33"/>
+      <path d="M-66-35q24-5 80-4c15 9 15 69 0 78q-56 1-80-4-8-34 0-70z" stroke="#193043" stroke-width="3"/>
+      <path d="M-65-33l-20-17m95 12 21-15M-65 33l-20 17M10 38l21 15M-27-39v-14m0 92v14" fill="none" stroke="#102a40" stroke-width="6"/>
+      <path d="M-58-28h65m-65 56h65M76-33l38 3M76 33l38-3" fill="none" stroke="#fff3ca" stroke-width="3" opacity=".58" stroke-linecap="round"/>
+      <path d="M116-51q17 6 20 30l-9-4-13-21zm0 102q17-6 20-30l-9 4-13 21z" fill="#fff3cf" stroke="#fff3cf" stroke-width="3"/>
+      <path d="M-126-50l7 6v25h-12zm0 100 7-6V19h-12z" fill="#ff5141" stroke="#9e351b" stroke-width="3"/>
+      <path d="M138-15v30m-272-26v22" stroke="#27394a" stroke-width="5"/>
+    </g>
+    <g id="cone">
+      <rect x="-19" y="-18" width="44" height="44" rx="6" fill="#122639" opacity=".57"/>
+      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#ff7428"/>
+      <circle r="14" fill="#fff2d9"/>
+      <circle r="8" fill="#e7541e"/>
+      <circle r="3.5" fill="#a73a1c"/>
+    </g>
+    <g id="signal" fill="none" stroke="#8deee4" stroke-width="9" stroke-linecap="round">
+      <path d="M-17-16q17 14 0 32m19-49Q32 0 2 33m21-82q45 49 0 98"/>
+    </g>
+  </defs>
+  <rect width="1200" height="750" fill="#b8d7b5"/>
+  <g transform="rotate(-13 600 375)">
+    <path d="M-160-150h1500V57H-160zM-160 695h1500v196H-160z" fill="#9acbb2"/>
+    <path d="M-160 55h1500v61H-160zm0 582h1500v58H-160z" fill="url(#paving)"/>
+    <path d="M-160 105h1500v540H-160z" fill="url(#road)"/>
+    <path d="M-160 105h1500m-1500 540h1500" stroke="#ffefce" stroke-width="10"/>
+    <path d="M-160 132h1500m-1500 486h1500" stroke="#ffb65e" stroke-width="6"/>
+    <path d="M-165 375h1540" stroke="#f3eedb" stroke-width="10" stroke-dasharray="75 57"/>
+    <path d="M-160 174h1500m-1500 141h1500m-1500 111h1500m-1500 142h1500" fill="none" stroke="#a2b5bc" stroke-width="3" opacity=".12"/>
+    <path d="M-160 79h1500m-1500 593h1500" stroke="#b6bbaf" stroke-width="5"/>
+    <path d="M0 241h76v-22l47 36-47 36v-22H0zm219 0h76v-22l47 36-47 36v-22h-76zM1132 478h76v-22l47 36-47 36v-22h-76z" fill="#f5f1db" opacity=".27"/>
+    <use xlink:href="#tree" transform="translate(32 -41) scale(1.26)"/>
+    <use xlink:href="#tree" transform="translate(147 -28) scale(.88)"/>
+    <use xlink:href="#tree" transform="translate(272 -57) scale(1.4)"/>
+    <use xlink:href="#tree" transform="translate(415 -38) scale(.98)"/>
+    <use xlink:href="#tree" transform="translate(571 -53) scale(1.28)"/>
+    <use xlink:href="#tree" transform="translate(634 775) scale(1.13)"/>
+    <use xlink:href="#tree" transform="translate(790 807) scale(1.52)"/>
+    <use xlink:href="#tree" transform="translate(946 786) scale(.88)"/>
+    <use xlink:href="#tree" transform="translate(1070 786) scale(1.19)"/>
+    <use xlink:href="#tree" transform="translate(1220 828) scale(1.65)"/>
+    <!-- The orange car steers around the road work behind the teal car. -->
+    <path d="M-120 493h397c273 0 161-238 418-238" stroke="#ff9a43" stroke-width="74" opacity=".12" fill="none"/>
+    <path d="M-120 493h397c273 0 161-238 410-238" stroke="#ffa44a" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M654 221l68 34-68 34 12-34z" fill="#ffb15e"/>
+    <path d="M1014 255h236" stroke="#63e1d6" stroke-width="14" stroke-linecap="round"/>
+    <path d="M1125 227l53 28-53 28 10-28z" fill="#63e1d6"/>
+    <!-- Road barrier and tapered safety cones. -->
+    <path d="M866 404h248v182H866z" fill="#142b41" opacity=".23"/>
+    <path d="M879 450l51-46h41l-92 84zm0 80 137-126h41L879 568zm27 56 199-182h9v30L947 586zm83 0 125-113v38l-83 75zm84 0 41-37v37z" opacity=".23" fill="#fac58e"/>
+    <g transform="translate(844 495)">
+      <path d="M-27-73h74v23h-74zm0 124h74v23h-74z" fill="#172a3b"/>
+      <rect x="-19" y="-86" width="57" height="173" rx="7" fill="#13293b" opacity=".38"/>
+      <rect x="-28" y="-90" width="56" height="180" rx="6" fill="#fff6dc"/>
+      <path d="M-28-62L3-90h25v8l-56 50zm0 62 56-50v32L-28 32zm0 64 56-50v30L-22 90h-6z" fill="#ff7120"/>
+      <circle cx="0" cy="-82" r="11" fill="#ffbd4b" stroke="#c85d1a" stroke-width="4"/>
+      <circle cx="0" cy="82" r="11" fill="#ffbd4b" stroke="#c85d1a" stroke-width="4"/>
+    </g>
+    <use xlink:href="#cone" transform="translate(643 561) rotate(-6)"/>
+    <use xlink:href="#cone" transform="translate(706 501) rotate(7)"/>
+    <use xlink:href="#cone" transform="translate(769 441) rotate(-6)"/>
+    <use xlink:href="#car" fill="url(#orange)" transform="translate(248 492) rotate(-5)"/>
+    <use xlink:href="#car" fill="url(#teal)" transform="translate(908 255)"/>
+    <!-- Radio waves follow a separate arc between the two vehicles. -->
+    <path d="M326 344Q497 125 727 182" fill="none" stroke="#8deee4" stroke-width="8" stroke-dasharray="5 20" stroke-linecap="round"/>
+    <use xlink:href="#signal" transform="translate(284 394) rotate(-52)"/>
+    <use xlink:href="#signal" transform="translate(795 201) rotate(200)"/>
+    <circle cx="254" cy="435" r="13" fill="#76ebdf" stroke="#152d42" stroke-width="6"/>
+    <circle cx="849" cy="221" r="13" fill="#78f3e4" stroke="#152d42" stroke-width="6"/>
+  </g>
+</svg>

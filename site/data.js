@@ -710,6 +710,17 @@ const publications = [
 const siteContent = {
   "news": [
     {
+      "title": "Korea Nobel Science Press explores Inha’s 6G mapping research",
+      "date": "2027-01-01",
+      "summary": "How can three robots tell if they’ve visited the same place? In a campus experiment, the robots compared short descriptions of their surroundings before trading LiDAR scans. The article explains the work of Inha professors Seung-Woo Ko and Inwook Shim and their colleagues at Yonsei University.",
+      "url": "https://www.nobelkorea.kr/science_news/?bmode=view&idx=177524765",
+      "source": "노벨과학신문",
+      "image": "assets/news/map-alignment.webp",
+      "alt": "A campus map with the paths of three LiDAR-equipped robots in red, green and purple. Stars mark where the maps align.",
+      "credit": "Map by Inha University",
+      "creditUrl": "https://www.nobelkorea.kr/science_news/?bmode=view&idx=177524765"
+    },
+    {
       "title": "Three robots build one map without sharing every scan",
       "date": "2026-12-31",
       "summary": "Inha professors Seung-Woo Ko and Inwook Shim worked with Yonsei researchers to combine maps from three robots. The robots shared detailed LiDAR scans only when they appeared to have seen the same place. The team demonstrated the system at an AI-RAN Alliance meeting and IEEE GLOBECOM 2026.",
@@ -717,7 +728,12 @@ const siteContent = {
       "source": "Incheon News",
       "links": {
         "유니메이트알파": "https://www.unimatea.co.kr/news/articleView.html?idxno=18217"
-      }
+      },
+      "image": "assets/news/ai-ran-demo.webp",
+      "alt": "Two robots on wheels, a poster and a live map display at the Inha–Yonsei AI-RAN demonstration booth.",
+      "credit": "Photo courtesy of Inha University",
+      "creditUrl": "https://www.incheonnews.com/news/articleView.html?idxno=445092",
+      "imageFocus": "bottom"
     },
     {
       "title": "Prof. Inwook Shim receives Incheon mayoral commendation",
@@ -728,7 +744,12 @@ const siteContent = {
       "links": {
         "Inha News": "https://www.inha.ac.kr/bbs/kr/11/46619/artclView.do?layout=unknown",
         "Aju Business Daily": "https://www.ajunews.com/view/20261230110727611"
-      }
+      },
+      "image": "assets/news/incheon-commendation.webp",
+      "imageFocus": "center",
+      "alt": "Prof. Inwook Shim receives a framed commendation and flowers at the Incheon Robot Industry Conference.",
+      "credit": "Photo courtesy of Inha University",
+      "creditUrl": "https://www.inha.ac.kr/bbs/kr/11/46619/artclView.do?layout=unknown"
     },
     {
       "title": "Inha hosts IEEE SSRR 2026 in Songdo",
@@ -738,13 +759,23 @@ const siteContent = {
       "source": "Daily Incheon",
       "links": {
         "Inha News": "https://www.inha.ac.kr/bbs/kr/11/46125/artclView.do?layout=unknown"
-      }
+      },
+      "image": "assets/news/ssrr.webp",
+      "imageFocus": "center",
+      "alt": "A four-legged robot walks past participants at the IEEE SSRR demonstration in Songdo.",
+      "credit": "Photo courtesy of Inha University",
+      "creditUrl": "https://www.inha.ac.kr/bbs/kr/11/46125/artclView.do?layout=unknown"
     },
     {
       "title": "Evaluating inspection robots in aircraft hangars",
       "date": "2026-10-31",
       "summary": "Our paper on estimating the driving trajectories of aircraft inspection robots using cameras and LiDAR appeared in the October issue of the Journal of Institute of Control, Robotics and Systems.",
-      "url": "https://doi.org/10.5302/J.ICROS.2026.26.0176"
+      "url": "https://doi.org/10.5302/J.ICROS.2026.26.0176",
+      "image": "assets/mro.png",
+      "alt": "Camera view of an aircraft hangar with the inspection robot’s projected trajectory and pose error.",
+      "credit": "Jang et al. · Journal of Institute of Control, Robotics and Systems",
+      "creditUrl": "https://doi.org/10.5302/J.ICROS.2026.26.0176",
+      "preview": "assets/papers/thumbs/mro.webp"
     },
     {
       "title": "How Inha United prepared for five-a-side robot soccer",
@@ -754,13 +785,24 @@ const siteContent = {
       "source": "CBS NoCut News",
       "links": {
         "Newsis": "https://www.newsis.com/view/NISX20260823_0003759106"
-      }
+      },
+      "image": "assets/news/striker.webp",
+      "imageFocus": "center",
+      "alt": "Inha United’s humanoid striker faces the ball near the goal on an indoor soccer field.",
+      "credit": "Video still by Inha United Soccer",
+      "creditUrl": "https://inha-united-soccer.github.io/RoboCup-InhaUnited/",
+      "preview": "assets/news/striker-thumb.webp"
     },
     {
       "title": "SyNeT appears in IEEE Robotics and Automation Letters",
       "date": "2026-08-01",
       "summary": "SyNeT introduces synthetic obstacles into outdoor scenes to teach robots which terrain to avoid. The August issue features the paper, and the project page includes demonstrations and code.",
-      "url": "https://rcvlab-inha.github.io/SyNeT.github.io/"
+      "url": "https://rcvlab-inha.github.io/SyNeT.github.io/",
+      "image": "assets/synet.jpg",
+      "alt": "A mobile robot and a synthetic bicycle obstacle alongside a terrain similarity map.",
+      "credit": "Kim et al. · SyNeT",
+      "creditUrl": "https://rcvlab-inha.github.io/SyNeT.github.io/",
+      "preview": "assets/papers/thumbs/synet.webp"
     },
     {
       "title": "Inha United places fourth in RoboCup@Home on its debut",
@@ -770,7 +812,12 @@ const siteContent = {
       "source": "Newsis",
       "links": {
         "Inha News": "https://www.inha.ac.kr/bbs/kr/11/44665/artclView.do?layout=unknown"
-      }
+      },
+      "image": "assets/news/robocup.webp",
+      "imageFocus": "center",
+      "alt": "Inha United students and faculty pose with their robots at RoboCup 2026 in Songdo.",
+      "credit": "Photo courtesy of Inha University",
+      "creditUrl": "https://www.inha.ac.kr/bbs/kr/11/44665/artclView.do?layout=unknown"
     },
     {
       "title": "Cooperative driving project wins an Excellence Award",
@@ -780,7 +827,11 @@ const siteContent = {
       "source": "대학저널",
       "links": {
         "Inha News": "https://www.inha.ac.kr/bbs/kr/11/42343/artclView.do?layout=unknown"
-      }
+      },
+      "image": "assets/news/cooperative-driving.svg",
+      "alt": "Illustration of vehicles sharing information to coordinate a lane change.",
+      "credit": "Concept illustration by RCV Lab",
+      "illustration": true
     },
     {
       "title": "NeuRoRAN receives three years of research funding",
@@ -790,7 +841,11 @@ const siteContent = {
       "source": "Newsis",
       "links": {
         "Inha News": "https://www.inha.ac.kr/bbs/kr/11/40825/artclView.do?layout=unknown"
-      }
+      },
+      "image": "assets/news/neuroran.webp",
+      "alt": "The NeuRoRAN research team at Inha University, shown in four faculty portraits.",
+      "credit": "Photo courtesy of Inha University",
+      "creditUrl": "https://www.inha.ac.kr/bbs/kr/11/40825/artclView.do?layout=unknown"
     },
     {
       "title": "Learning how photographers edit black-and-white images",
@@ -800,7 +855,12 @@ const siteContent = {
       "source": "Newsis",
       "links": {
         "Financial News": "https://www.fnnews.com/news/202404151235190111"
-      }
+      },
+      "image": "assets/retouching.png",
+      "alt": "An overview of the retouching model with examples of different black-and-white editing styles.",
+      "credit": "Shin et al. · CVPR 2024",
+      "creditUrl": "https://github.com/seunghyuns98/Decolorization",
+      "preview": "assets/papers/thumbs/retouching.webp"
     },
     {
       "title": "Student team earns an award for virtual autonomous driving",
@@ -810,7 +870,11 @@ const siteContent = {
       "source": "Newsis",
       "links": {
         "Inha News": "https://www.inha.ac.kr/bbs/kr/11/33590/artclView.do?layout=unknown"
-      }
+      },
+      "image": "assets/news/virtual-driving.svg",
+      "alt": "Illustration of a simulated autonomous vehicle approaching an intersection and detecting obstacles.",
+      "credit": "Concept illustration by RCV Lab",
+      "illustration": true
     }
   ],
   "album": [

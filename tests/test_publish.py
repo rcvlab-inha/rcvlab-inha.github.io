@@ -28,9 +28,22 @@ class StaticSiteTests(unittest.TestCase):
                       "image": "assets/papers/figure.png", "alt": "Measured and estimated robot paths"}
         self.set_papers([self.paper])
 
-    def set_papers(self, papers):
+    def set_papers(self, papers, news=()):
         (self.site / "data.js").write_text("const publications = " + json.dumps(papers)
-            + ';\nconst siteContent = {"news":[],"album":[],"join":[]};\n')
+            + ';\nconst siteContent = {"news":' + json.dumps(news) + ',"album":[],"join":[]};\n')
+
+    def test_news_image_and_credit(self):
+        story = {"title": "Campus demo", "image": "assets/face.jpg", "alt": "A student with a robot",
+                 "credit": "RCV Lab", "creditUrl": "https://example.org/demo"}
+        self.set_papers([self.paper], [story])
+        publish.build(self.site, self.dist)
+        for change in ({"image": None}, {"image": "missing.jpg"}, {"preview": "app.js"},
+                       {"alt": "face.jpg"}, {"credit": " "}, {"creditUrl": "http://example.org"},
+                       {"creditUrl": "#news"}, {"creditUrl": 42}, {"illustration": "false"},
+                       {"imageFocus": "off-screen"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.set_papers([self.paper], [{**story, **change}])
+                publish.build(self.site, self.dist)
 
     def test_only_public_files_are_staged(self):
         (self.site / "private.md").touch()

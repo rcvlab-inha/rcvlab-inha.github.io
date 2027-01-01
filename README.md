@@ -27,6 +27,8 @@ Link to the article under `links.Paper` or to the official conference schedule u
 
 For press coverage, add one entry per story to `siteContent.news` in `site/data.js`. Give it a short `title`, an original `summary`, the outlet name in `source`, the article `url` and its publication `date` in `YYYY-MM-DD` format. For other coverage of the same event, add outlet names and URLs to that entry’s optional `links` object. The News page shows exact dates for press coverage and month and year for lab announcements. The three newest stories also appear on the homepage.
 
+Every news entry needs a local `image`, descriptive `alt` text and a `credit`. Add a public HTTPS `creditUrl` when a source is available. Use `assets/news/` for new images or reuse the relevant publication figure. An optional `preview` can point to a smaller copy. Set `illustration` to `true` for a concept drawing. To crop a photo in the list, set `imageFocus` to `center` or `bottom`. Both lists open the full image and its credit when a visitor selects a thumbnail.
+
 The repository and its history are public. Only commit material cleared for public release. Check photo permissions and strip private metadata before uploading.
 
 ## Preview and publish
