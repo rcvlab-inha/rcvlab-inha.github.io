@@ -52,14 +52,14 @@ nav .join:hover,nav .join[aria-current]{background:var(--accent);color:white}
 .art{position:relative;align-self:center;justify-self:center;width:106%;aspect-ratio:1.6;isolation:isolate}
 .art:before{content:"";position:absolute;z-index:-2;width:63%;left:16%;aspect-ratio:1;border-radius:50%;top:-5%;background:linear-gradient(175deg,#ffefd1 2%,#ffe1ad 45%,#ffd09700 94%);opacity:.94}
 .art:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:
-  radial-gradient(ellipse 12% 3% at 11% 84%,#5c230c80,transparent),
-  radial-gradient(ellipse 8% 2% at 28% 97%,#5c230c8c,transparent),
-  radial-gradient(ellipse 8% 2.5% at 70% 94%,#5c230c85,transparent),
-  radial-gradient(ellipse 7% 2% at 86% 82%,#5c230c8c,transparent)}
+  radial-gradient(ellipse 5.5% 1.8% at 18% 84.5%,#5c230c80,transparent),
+  radial-gradient(ellipse 6% 1.6% at 28.5% 96%,#5c230c8c,transparent),
+  radial-gradient(ellipse 5% 1.8% at 65.5% 93%,#5c230c85,transparent),
+  radial-gradient(ellipse 4% 1.5% at 80% 84%,#5c230c8c,transparent)}
 #monkey{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:38%;-webkit-tap-highlight-color:transparent}
-#monkey img,.equipment{position:absolute;display:block;user-select:none;pointer-events:none;filter:drop-shadow(0 10px 9px #60200740)}
-#monkey img{width:55%;height:auto;left:19.5%;top:2.5%}
-.equipment{inset:0;width:100%;height:100%;stroke:none;overflow:visible}
+#monkey img,.equipment{position:absolute;display:block;user-select:none;pointer-events:none}
+#monkey img{width:55%;height:auto;left:19.5%;top:2.5%;filter:drop-shadow(0 10px 9px #60200740)}
+.equipment{inset:0;width:100%;height:100%;stroke:none;overflow:visible;filter:drop-shadow(0 4px 4px #60200740)}
 .scan-waves,.lens-light{opacity:0}
 .scan-waves{stroke:#acffff;stroke-width:4;fill:none}
 .lens-light{fill:#e0ffff;filter:drop-shadow(0 0 15px #36eeff)}
@@ -72,7 +72,7 @@ nav .join:hover,nav .join[aria-current]{background:var(--accent);color:white}
 @keyframes expose{0%,100%{opacity:0}15%,48%{opacity:1}}
 #hello{position:absolute;top:-2%;left:64%;z-index:3;background:white;color:var(--accent);border-radius:20px 20px 20px 2px;font-weight:650;font-size:clamp(13px,1.2vw,18px);padding:6px 14px;box-shadow:0 3px 15px #0002;opacity:0;transform:translateY(6px);pointer-events:none;white-space:nowrap;transition:.18s}
 #hello.on{opacity:1;transform:translateY(0)}
-.orbit{position:absolute;z-index:-1;width:96%;height:21%;bottom:4%;left:2%;border:1px solid #fff2cdad;border-radius:50%;background:radial-gradient(ellipse,#92320eab 12%,#bb441b55 45%,transparent 71%);box-shadow:0 0 19px #ffe5b530,inset 0 0 18px #ffeec659}
+.orbit{position:absolute;z-index:-1;width:79%;height:21%;bottom:4%;left:9%;border:1px solid #fff2cdad;border-radius:50%;background:radial-gradient(ellipse,#92320eab 12%,#bb441b55 45%,transparent 71%);box-shadow:0 0 19px #ffe5b530,inset 0 0 18px #ffeec659}
 .orbit:after,.orbit:before{content:"";position:absolute;inset:-24% -6%;border:1px solid #fff3d37d;border-radius:50%}.orbit:after{inset:20% 8%;border-color:#ffefd48c}
 /* The front edge of the banner stays clear for the small mascot. */
 #monkey-trail{position:absolute;bottom:0;left:0;right:0;height:clamp(62px,5.6vw,84px);z-index:3;pointer-events:none}

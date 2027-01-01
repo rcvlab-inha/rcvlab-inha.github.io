@@ -70,18 +70,25 @@
                 <clipPath id="camera"><rect x="520" y="845" width="283" height="179"/></clipPath>
                 <clipPath id="scanner"><rect x="1268" y="766" width="260" height="254"/></clipPath>
               </defs>
-              <use href="#robot-kit" clip-path="url(#service-robot)" transform="translate(-45 125) scale(.73)"/>
-              <use href="#robot-kit" clip-path="url(#soccer-robot)" transform="translate(511 117) scale(.728)"/>
-              <use href="#robot-kit" clip-path="url(#football)" transform="translate(592 131) scale(.71)"/>
-              <use href="#robot-kit" clip-path="url(#camera)" transform="translate(-273 -136) scale(1.108)"/>
-              <use href="#robot-kit" clip-path="url(#scanner)" transform="translate(-311 -72) scale(1.04)"/>
-              <g class="scan-waves" transform="translate(1119 854)">
-                <ellipse rx="109" ry="23"/><ellipse rx="109" ry="23"/><ellipse rx="109" ry="23"/>
+              <!-- Each toy is a little shorter than the rover is wide. -->
+              <use href="#robot-kit" clip-path="url(#service-robot)" transform="translate(199 556) scale(.294)"/>
+              <g transform="translate(914 547) scale(.307)">
+                <use href="#robot-kit" clip-path="url(#soccer-robot)"/>
+                <use href="#robot-kit" clip-path="url(#football)" transform="translate(28 -10)"/>
               </g>
-              <g class="lens-light"><circle cx="385" cy="893" r="12"/><circle cx="547" cy="881" r="12"/></g>
+              <g transform="translate(-57 182) scale(.78)">
+                <use href="#robot-kit" clip-path="url(#camera)"/>
+                <g class="lens-light"><circle cx="594" cy="929" r="11"/><circle cx="741" cy="918" r="11"/></g>
+              </g>
+              <g transform="translate(86 252) scale(.70)">
+                <use href="#robot-kit" clip-path="url(#scanner)"/>
+                <g class="scan-waves" transform="translate(1375 890)">
+                  <ellipse rx="105" ry="22"/><ellipse rx="105" ry="22"/><ellipse rx="105" ry="22"/>
+                </g>
+              </g>
             </svg>
           </button>
-          <span id="equipment" hidden>The RCV monkey holds a miniature rover between an RB-Y1 lifting a cube and a Booster K1 playing soccer. A stereo camera and a LiDAR scanner sit in front.</span>
+          <span id="equipment" hidden>The RCV monkey holds a miniature rover. At its feet, a toy RB-Y1 lifts a cube and a toy Booster K1 kicks a ball. A stereo camera and a LiDAR scanner sit in front.</span>
           <span aria-live="polite" id="hello"></span>
         </div>
       </div>
