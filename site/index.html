@@ -66,31 +66,44 @@
             <svg class="equipment" viewBox="0 0 1600 1000" aria-hidden="true">
               <defs>
                 <image id="robot-kit" href="assets/robot-kit.webp" width="1536" height="1024"/>
+                <image id="vehicle-kit" href="assets/rcv-vehicles.webp" width="2172" height="724"/>
+                <clipPath id="mobile-robot"><rect width="724" height="724"/></clipPath>
+                <clipPath id="damvi-car"><rect x="724" width="724" height="724"/></clipPath>
+                <clipPath id="rbq-10"><rect x="1448" width="724" height="724"/></clipPath>
                 <clipPath id="service-robot"><path d="M0 0H700V790H520V1024H0Z"/></clipPath>
                 <clipPath id="soccer-robot"><path d="M845 0H1536V766H1267V1024H794V614H905V451H845Z"/></clipPath>
                 <clipPath id="football"><rect x="720" y="451" width="181" height="163"/></clipPath>
                 <clipPath id="camera"><rect x="520" y="845" width="283" height="179"/></clipPath>
                 <clipPath id="scanner"><rect x="1268" y="766" width="260" height="254"/></clipPath>
               </defs>
-              <!-- Each toy is a little shorter than the rover is wide. -->
-              <use href="#robot-kit" clip-path="url(#service-robot)" transform="translate(199 556) scale(.294)"/>
-              <g transform="translate(914 547) scale(.307)">
+              <!-- The two standing robots sit behind the smaller vehicles. -->
+              <use href="#robot-kit" clip-path="url(#service-robot)" transform="translate(220 426) scale(.294)"/>
+              <g transform="translate(888 418) scale(.307)">
                 <use href="#robot-kit" clip-path="url(#soccer-robot)"/>
                 <use href="#robot-kit" clip-path="url(#football)" transform="translate(28 -10)"/>
               </g>
-              <g transform="translate(-57 182) scale(.78)">
+              <use href="#vehicle-kit" clip-path="url(#mobile-robot)" transform="translate(5 600) scale(.386)"/>
+              <g transform="translate(615 599) scale(.45)">
+                <use href="#vehicle-kit" clip-path="url(#rbq-10)"/>
+                <g class="scan-waves" transform="translate(1813 204)">
+                  <ellipse rx="65" ry="17"/><ellipse rx="65" ry="17"/>
+                </g>
+                <g class="lens-light"><circle cx="1677" cy="275" r="12"/><circle cx="1730" cy="290" r="12"/></g>
+              </g>
+              <g transform="translate(-69 149) scale(.78)">
                 <use href="#robot-kit" clip-path="url(#camera)"/>
                 <g class="lens-light"><circle cx="594" cy="929" r="11"/><circle cx="741" cy="918" r="11"/></g>
               </g>
-              <g transform="translate(86 252) scale(.70)">
+              <g transform="translate(153 242) scale(.70)">
                 <use href="#robot-kit" clip-path="url(#scanner)"/>
                 <g class="scan-waves" transform="translate(1375 890)">
                   <ellipse rx="105" ry="22"/><ellipse rx="105" ry="22"/><ellipse rx="105" ry="22"/>
                 </g>
               </g>
+              <use href="#vehicle-kit" clip-path="url(#damvi-car)" transform="translate(359 785) scale(.367)"/>
             </svg>
           </button>
-          <span id="equipment" hidden>The RCV monkey holds a miniature rover. At its feet, a toy RB-Y1 lifts a cube and a toy Booster K1 kicks a ball. A stereo camera and a LiDAR scanner sit in front.</span>
+          <span id="equipment" hidden>The RCV monkey holds a toy rover. An RB-Y1 lifts a cube and a Booster K1 kicks a ball. At the monkey’s feet are an orange mobile robot with a tall mast, the RCV-DAMVI race car, a stereo camera and a LiDAR scanner. The RBQ-10 quadruped carries a camera, LiDAR and a radio with two antennas on its back.</span>
           <span aria-live="polite" id="hello"></span>
         </div>
       </div>
