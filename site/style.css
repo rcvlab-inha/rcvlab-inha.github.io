@@ -1,8 +1,10 @@
-@font-face{font-family:Montserrat;src:url('assets/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
+/* Use the smaller Pretendard Std face for Latin text and common punctuation. */
+@font-face{font-family:Pretendard;src:url('assets/pretendard-variable.woff2') format('woff2');font-weight:45 920;font-display:swap}
+@font-face{font-family:Pretendard;src:url('assets/pretendard-std-variable.woff2') format('woff2');font-weight:45 920;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-2BFF}
 :root{--ink:#241916;--accent:#ab4614;--muted:#625851;--line:#e8ded7;--orange:#df6725;--orange-deep:#b3440d;--cream:#fff7ef;--pad:clamp(24px,6vw,106px);--header:68px}
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--header) + 8px)}
-body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0;font:400 16px/1.56 Montserrat,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0;font:400 16px/1.56 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.2;font-weight:620;letter-spacing:-.038em}
 a,button,summary{color:inherit;cursor:pointer;font:inherit;text-decoration:none}
@@ -17,7 +19,7 @@ header{position:sticky;top:0;background:white;color:var(--ink);z-index:10;border
 .head,.brand,nav,nav a,nav summary,.actions,.actions a,.section-title,.quiet,.foot,.foot>div:last-child,.toolbar,.summary,.search,.team a,.linkrow a,.institution{display:flex;align-items:center}
 .head,.section-title,.foot,.toolbar,.team a{justify-content:space-between}
 .head{height:var(--header)}
-.brand{gap:10px;font-weight:670;letter-spacing:-.045em;font-size:23px;white-space:nowrap}
+.brand{gap:10px;font-weight:670;letter-spacing:-.025em;font-size:23px;white-space:nowrap}
 .mark{display:block;width:42px;position:relative;aspect-ratio:2222/2000;overflow:hidden}
 .mark img{position:absolute;width:270.027%;left:-85.0135%;top:-100%;height:auto}
 nav{gap:clamp(15px,1.85vw,32px);font-size:15px;font-weight:480;letter-spacing:-.01em}
@@ -41,7 +43,7 @@ nav .join:hover,nav .join[aria-current]{background:var(--accent);color:white}
 .copy{position:relative;z-index:2}
 .institution{color:#fff5e7;font-size:12px;letter-spacing:.19em;font-weight:600;gap:12px}
 .institution span{height:2px;width:29px;background:#ffd198}
-.hero h1{font-size:clamp(65px,7vw,104px);letter-spacing:-.058em;font-weight:670;line-height:1.08;margin:18px 0 6px}
+.hero h1{font-size:clamp(65px,7vw,104px);letter-spacing:-.038em;font-weight:670;line-height:1.08;margin:18px 0 6px}
 .full-name{font-size:clamp(22px,2.3vw,34px);line-height:1.25;font-weight:450;letter-spacing:-.027em}
 .mission{color:#fff9f3;line-height:1.65;margin-top:21px;font-size:clamp(15px,1.24vw,18px)}
 .actions{margin-top:31px;gap:13px;flex-wrap:wrap}

@@ -54,4 +54,4 @@ A push to `main` runs the [GitHub Pages workflow](https://github.com/rcvlab-inha
 
 ## Credits
 
-The RCV Lab mark, mascot and research illustrations are lab website materials. Montserrat uses the [SIL Open Font License](site/assets/OFL.txt). The GitHub mark is from [Primer Octicons](https://github.com/primer/octicons) under its [MIT license](site/assets/Octicons-MIT.txt).
+The RCV Lab mark, mascot and research illustrations are lab website materials. The site hosts [Pretendard and Pretendard Std Variable v1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9) under the [SIL Open Font License](site/assets/OFL.txt). The browser loads the smaller Std file for Latin text and the full font when Korean characters appear. The GitHub mark is from [Primer Octicons](https://github.com/primer/octicons) under its [MIT license](site/assets/Octicons-MIT.txt).
