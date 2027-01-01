@@ -47,11 +47,13 @@ class StaticSiteTests(unittest.TestCase):
 
     def test_only_public_files_are_staged(self):
         (self.site / "private.md").touch()
+        (self.site / "favicon.ico").write_bytes(b"icon fixture")
+        (self.site / "draft.ico").touch()
         (self.site / "assets/draft.json").touch()
         (self.site / "assets/.hidden.jpg").touch()
         publish.build(self.site, self.dist)
         files = {str(p.relative_to(self.dist)) for p in self.dist.rglob("*") if p.is_file()}
-        self.assertEqual(files, {".nojekyll","directory.js","data.js","app.js","index.html",
+        self.assertEqual(files, {".nojekyll","directory.js","data.js","app.js","index.html","favicon.ico",
                                  "style.css","assets/face.jpg","assets/papers/figure.png"})
 
     def test_missing_image(self):

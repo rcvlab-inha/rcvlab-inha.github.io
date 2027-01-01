@@ -46,7 +46,7 @@ def public_files(source):
         if not file.is_file():
             continue
         if len(path.parts) == 1:
-            include = file.name == "index.html" or file.suffix in {".css", ".js"}
+            include = file.name in {"index.html", "favicon.ico"} or file.suffix in {".css", ".js"}
         else:
             include = path.parts[0] == "assets" and (
                 file.suffix.lower() in MEDIA or file.name in {"OFL.txt", "Octicons-MIT.txt"}
