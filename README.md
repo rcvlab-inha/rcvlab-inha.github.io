@@ -8,7 +8,7 @@ The repository contains the pages, lab directory, publications, images and annou
 
 | File | What to edit |
 | --- | --- |
-| `site/directory.js` | Members, alumni and research projects |
+| `site/directory.js` | Members, alumni, partner labs and research projects |
 | `site/data.js` | Publications, news, albums and recruitment notices |
 | `site/index.html` | Navigation, research overview, contact details and section layouts |
 | `site/app.js` | Navigation behavior, publication filters and gallery controls |
@@ -19,6 +19,8 @@ The repository contains the pages, lab directory, publications, images and annou
 To add a record, copy a similar object in the appropriate array and edit its fields. Keep the values in JSON format inside each JavaScript declaration. Use double quotes and separate records with commas. Put approved images under `site/assets/` and reference them from the site root, for example `assets/people/name.jpg`. Use HTTPS for external links.
 
 People need a name, group and photo. Profiles link to the publications list when the name matches an author. For projects, choose `Ongoing` or `Completed` and use `YYYY-MM` for optional dates. Project images open at full size. The [RCV Formula](https://rcvlab-inha.github.io/#formula) team introduction and photos are in `site/index.html` and `site/assets/formula/`.
+
+Use `partnerLabs` for [Partner Labs](https://rcvlab-inha.github.io/#partner-labs) in the People menu. Each entry lists the lab name, university (`affiliation`), website (`url`), principal investigator (`pi`) and portrait (`photo`). Optional fields include `scholar`, a short collaboration `summary` and a joint `paper` with a title and URL.
 
 For every publication, set `image` to the local figure and `alt` to a short description of what it shows. An optional `preview` in `assets/papers/thumbs/` keeps the list fast on mobile. Use the same uncropped figure for both sizes. Selecting a figure opens the full image, and the arrows follow the current search results.
 

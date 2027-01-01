@@ -384,6 +384,28 @@ for(const person of directory.members){
 }
 for(const person of directory.alumni)$('#graduates').append(personCard(person));
 
+function partnerLab(lab){
+  const card=node('article','partner-lab');
+  const portrait=node('img','portrait');
+  portrait.alt=lab.pi;portrait.loading='lazy';portrait.src=lab.photo;
+  const info=node('div','lab-info');
+  const lead=node('p','lab-lead','Prof. '+lab.pi);
+  lead.append(node('span','','Principal Investigator'));
+  info.append(node('p','eyebrow',lab.affiliation),node('h2','',lab.name),lead);
+  const details=node('div','lab-details'),links=node('div','person-links');
+  if(lab.summary)details.append(textBlock(lab.summary));
+  const resources=[[lab.url,'Lab website'],[lab.scholar,'Google Scholar']];
+  if(lab.paper)resources.push([lab.paper.url,lab.paper.title+' paper']);
+  for(const [url,label] of resources){
+    const anchor=detailLink(url,label);
+    if(anchor)links.append(anchor);
+  }
+  details.append(links);
+  card.append(portrait,info,details);
+  return card;
+}
+for(const lab of directory.partnerLabs||[])$('#partners')?.append(partnerLab(lab));
+
 const monthYear=new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
 function period(project){
   const label=month=>monthYear.format(new Date(month+'-01T00:00:00Z'));
@@ -451,7 +473,7 @@ document.addEventListener('keydown',e=>{
 });
 $('#to-top').addEventListener('click',e=>{e.preventDefault();window.scrollTo(0,0);$('.brand').focus({preventScroll:true})});
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
-const routeTitles={members:'Members',alumni:'Alumni',projects:'Research Projects',formula:'RCV Formula',
+const routeTitles={members:'Members',alumni:'Alumni','partner-labs':'Partner Labs',projects:'Research Projects',formula:'RCV Formula',
   publications:'Publications',research:'Research',news:'News',album:'Album',join:'Join Us'};
 function navigate(event){
   const [anchor,options='']=location.hash.slice(1).split('?');

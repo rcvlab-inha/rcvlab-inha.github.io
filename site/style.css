@@ -385,6 +385,15 @@ a.photo-credit{text-decoration:underline;text-underline-offset:3px}
 .person-grid :is(h2,h3){font-size:clamp(19px,1.65vw,24px);line-height:1.4;letter-spacing:-.024em}
 .degree{display:block;color:var(--accent);font-size:15px;font-weight:560;margin-top:3px;letter-spacing:0}
 .affiliation{margin-top:8px;color:var(--muted);font-size:15px}
+.partner-lab{display:grid;grid-template-columns:clamp(170px,16vw,210px) minmax(0,1fr);column-gap:clamp(28px,4.5vw,72px);row-gap:18px}
+.partner-lab+.partner-lab{border-top:1px solid var(--line);margin-top:36px;padding-top:36px}
+.partner-lab .portrait{grid-row:span 2}
+.lab-info{align-self:end}
+.lab-lead{margin-top:7px;font-weight:520}
+.lab-lead span{color:var(--muted);font-weight:450}
+.lab-lead span:before{content:" · "}
+.lab-details .summary-text{max-width:65ch;margin-top:0}
+.lab-details .person-links{margin-top:20px}
 
 /* Research projects */
 #project-filter{display:flex;gap:clamp(20px,3vw,50px);border-bottom:1px solid var(--line)}
@@ -426,6 +435,15 @@ a.photo-credit{text-decoration:underline;text-underline-offset:3px}
   .person-grid .person-info,.person-grid .person-links{margin-top:9px}
 }
 @media(max-width:600px){
+  .partner-lab{grid-template-columns:30% minmax(0,1fr);gap:22px 18px}
+  .partner-lab .portrait{grid-row:auto;align-self:center}
+  .lab-info{align-self:center}
+  .lab-info .eyebrow{font-size:11px;letter-spacing:.07em;margin-bottom:6px}
+  .lab-info h2{font-size:clamp(20px,5.6vw,26px)}
+  .lab-lead{font-size:14px}
+  .lab-lead span{display:block;font-size:13px}
+  .lab-lead span:before{content:none}
+  .lab-details{grid-column:1/-1}
   #faculty .person{display:block}
   #faculty .portrait{width:42%;max-width:150px;float:left;margin:0 20px 14px 0}
   #faculty .eyebrow{padding-top:14px;font-size:11px}

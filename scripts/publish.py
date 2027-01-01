@@ -8,7 +8,7 @@ import shutil
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = {"home", "research", "publications", "members", "alumni", "projects", "formula", "news", "album", "join"}
+ROUTES = {"home", "research", "publications", "members", "alumni", "partner-labs", "projects", "formula", "news", "album", "join"}
 IMAGES = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
 MEDIA = IMAGES | {".ico", ".woff2", ".pdf", ".mp4", ".webm"}
 PRIVATE = re.compile(
@@ -174,14 +174,28 @@ def validate(files):
         if "creditUrl" in story and (not isinstance(story["creditUrl"], str)
                                     or not story["creditUrl"].startswith("https://")):
             raise ValueError("Expected an HTTPS image credit URL")
-    for name in ("members", "alumni", "projects"):
-        if not isinstance(directory[name], list):
+    for name in ("members", "alumni", "partnerLabs", "projects"):
+        if not isinstance(directory.get(name), list):
             raise ValueError(f"Expected a list of {name} entries")
     for person in directory["members"] + directory["alumni"]:
         if not all(person.get(field, "").strip() for field in ("name", "group", "photo")):
             raise ValueError("Missing name, group or portrait in directory")
         if person.get("scholar"):
             check_link(person["scholar"], files, page.ids)
+    lab_urls = set()
+    for lab in directory["partnerLabs"]:
+        if not all(isinstance(lab.get(key), str) and lab[key].strip()
+                   for key in ("name", "affiliation", "pi", "photo", "url")):
+            raise ValueError("Incomplete partner lab profile")
+        if not lab["url"].startswith("https://") or lab["url"] in lab_urls:
+            raise ValueError("Invalid or duplicate partner lab website")
+        lab_urls.add(lab["url"])
+        if lab.get("scholar"):
+            check_link(lab["scholar"], files, page.ids)
+        if "paper" in lab:
+            paper = lab["paper"]
+            if not isinstance(paper, dict) or not paper.get("title", "").strip() or not paper.get("url", "").startswith("https://"):
+                raise ValueError("Incomplete partner lab paper")
     for project in directory["projects"]:
         if not project.get("title", "").strip() or project.get("status") not in {"Ongoing", "Completed"}:
             raise ValueError("Invalid project title or status")

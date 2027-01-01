@@ -68,14 +68,21 @@ const directory = {
       "group": "Alumni",
       "photo": "assets/people/suji-kim.jpg",
       "degree": "B.S."
-    },
+    }
+  ],
+  "partnerLabs": [
     {
-      "name": "Ji-il Park",
-      "group": "Alumni",
+      "name": "XPerDyn Lab",
+      "affiliation": "Kangwon National University",
+      "url": "https://parkjiil.github.io/experdyn-lab/index.html",
+      "pi": "Ji-il Park",
       "photo": "assets/people/ji-il-park.png",
       "scholar": "https://scholar.google.com/citations?user=ce-k-w8AAAAJ&hl=en",
-      "degree": "Ph.D.",
-      "affiliation": "Kangwon National University"
+      "summary": "Prof. Park and Prof. Inwook Shim of RCV Lab developed LIORNet for autonomous driving in snowy weather. It filters out reflections from falling snow in LiDAR scans.",
+      "paper": {
+        "title": "LIORNet",
+        "url": "https://arxiv.org/abs/2603.19936"
+      }
     }
   ],
   "projects": [

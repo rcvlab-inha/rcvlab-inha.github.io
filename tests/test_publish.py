@@ -23,7 +23,7 @@ class StaticSiteTests(unittest.TestCase):
         (self.site / "index.html").write_text(page)
         (self.site / "directory.js").write_text(
             'const directory = {"members":[{"name":"Test","group":"Faculty","photo":"assets/face.jpg"}],'
-            '"alumni":[],"projects":[]};')
+            '"alumni":[],"partnerLabs":[],"projects":[]};')
         self.paper = {"title": "A paper", "links": {"Paper": "https://doi.org/123"},
                       "image": "assets/papers/figure.png", "alt": "Measured and estimated robot paths"}
         self.set_papers([self.paper])
@@ -95,15 +95,31 @@ class StaticSiteTests(unittest.TestCase):
     def test_directory_entries(self):
         for person in ({"name":"No photo","group":"Faculty"}, {"photo":"assets/face.jpg"}):
             with self.subTest(person=person), self.assertRaisesRegex(ValueError, "portrait"):
-                data = {"members":[],"alumni":[person],"projects":[]}
+                data = {"members":[],"alumni":[person],"partnerLabs":[],"projects":[]}
                 (self.site / "directory.js").write_text("const directory = " + json.dumps(data) + ";")
                 publish.build(self.site, self.dist)
+
+    def test_partner_labs(self):
+        lab = {"name":"Lab", "pi":"Test", "photo":"assets/face.jpg",
+               "affiliation":"University", "url":"https://example.org/lab",
+               "paper":{"title":"Paper","url":"https://example.org/paper"}}
+
+        def check(labs):
+            data = {"members":[], "alumni":[], "partnerLabs":labs, "projects":[]}
+            (self.site / "directory.js").write_text("const directory = " + json.dumps(data) + ";")
+            publish.build(self.site, self.dist)
+
+        check([lab])
+        for labs in ([lab,lab], [{**lab, "pi":""}], [{**lab, "photo":"assets/missing.png"}],
+                     [{**lab, "url":"#alumni"}], [{**lab, "paper":{"title":"No link"}}]):
+            with self.subTest(labs=labs), self.assertRaises(ValueError):
+                check(labs)
 
     def test_project_filter_and_dates(self):
         for change in ({"status":"Old"}, {"start":"2024-14"}, {"end":"2024-02"}, {"title":""}):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "project"):
                 project = {"status":"Ongoing","start":"2025-04","title":"Test",**change}
-                data = {"members":[],"alumni":[],"projects":[project]}
+                data = {"members":[],"alumni":[],"partnerLabs":[],"projects":[project]}
                 (self.site / "directory.js").write_text("const directory = " + json.dumps(data) + ";")
                 publish.build(self.site, self.dist)
 
