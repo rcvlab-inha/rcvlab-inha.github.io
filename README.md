@@ -32,7 +32,7 @@ Every news entry needs a local `image`, descriptive `alt` text and a `credit`. A
 
 The homepage keeps the original monkey and rover in `assets/monkey.png`. The SVG in `site/index.html` positions the RB-Y1, Booster K1, ball, stereo camera and LiDAR from `assets/robot-kit.webp`. The three equal squares of `assets/rcv-vehicles.webp` contain the orange mobile robot, RCV-DAMVI with its red rear enclosure and pink bumper, and the RBQ-10 quadruped, in that order. Keep their clipping regions and sensor effects aligned when replacing either sheet.
 
-Select either monkey to trigger a reaction. The bottom-right control pauses or resumes the walker. With reduced motion enabled, the walker starts paused. The optional `?view=cover` masthead stays still.
+Click either monkey or a robot to play the scene. The RB-Y1 lifts its cube, the Booster K1 juggles the ball, the mobile robot exchanges radio signals, and RCV-DAMVI spins its wheels in a puff of smoke. The `scanning` class in `site/mascot.js` restarts these animations and the sensors together. Keep each animation and its delay within the 1.65-second reaction. The bottom-right control pauses the scene, which starts paused when reduced motion is enabled. The optional `?view=cover` masthead stays still.
 
 The repository and its history are public. Only commit material cleared for public release. Check photo permissions and strip private metadata before uploading.
 

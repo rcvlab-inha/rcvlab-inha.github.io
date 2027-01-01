@@ -64,16 +64,76 @@ nav .join:hover,nav .join[aria-current]{background:var(--accent);color:white}
 #monkey img{width:53%;height:auto;left:20.5%;top:0;filter:drop-shadow(0 10px 9px #60200740)}
 .equipment{inset:0;width:100%;height:100%;stroke:none;overflow:visible;filter:drop-shadow(0 4px 4px #60200740)}
 .equipment use{pointer-events:visiblePainted}
+.equipment .effects use{pointer-events:none}
+.scanning .effects{visibility:visible}
 .scan-waves,.lens-light{opacity:0}
 .scan-waves{stroke:#acffff;stroke-width:4;fill:none}
 .lens-light{fill:#e0ffff;filter:drop-shadow(0 0 15px #36eeff)}
 #monkey.scanning .scan-waves{opacity:1}
-#monkey.scanning ellipse{opacity:0;animation:scan 1.15s ease-out}
-#monkey.scanning ellipse:nth-child(2){animation-delay:.18s}
-#monkey.scanning ellipse:nth-child(3){animation-delay:.36s}
+#monkey.scanning .scan-waves ellipse{opacity:0;animation:scan 1.15s ease-out}
+#monkey.scanning .scan-waves ellipse:nth-child(2){animation-delay:.18s}
+#monkey.scanning .scan-waves ellipse:nth-child(3){animation-delay:.36s}
 #monkey.scanning .lens-light{animation:expose .85s ease-out both}
 @keyframes scan{from{opacity:1;transform:scale(.85)}to{opacity:0;transform:scale(4.8)}}
 @keyframes expose{0%,100%{opacity:0}15%,48%{opacity:1}}
+
+/* Keep the original sprite transforms on the parents. Pivot at the elbow and ball center. */
+.cube-lift{transform-origin:472px 329px}
+.ball-spin{transform-origin:811px 533px}
+.scanning .cube-lift{animation:lift-cube 1.38s ease-in-out}
+.scanning .kick{animation:juggle 1.2s .08s}
+.scanning .ball-spin{animation:roll-ball 1.2s .08s ease-out}
+@keyframes lift-cube{
+  12%{transform:rotate(4deg)}
+  36%{transform:rotate(-11deg)}
+  55%{transform:rotate(2deg)}
+  74%{transform:rotate(-8deg)}
+}
+@keyframes juggle{
+  0%,54%,86%,100%{transform:none;animation-timing-function:cubic-bezier(.33,.67,.67,1)}
+  27%,70%,93%{animation-timing-function:cubic-bezier(.33,0,.67,.33)}
+  27%{transform:translate(-36px,-154px)}
+  70%{transform:translate(-14px,-54px)}
+  93%{transform:translate(-3px,-10px)}
+}
+@keyframes roll-ball{to{transform:rotate(-1turn)}}
+
+/* The left antenna sends a pulse and the right one receives the reply. */
+.radio .transmit{color:#a8ffff}
+.radio .receive{color:#fff3ad}
+.radio use,.radio circle,.tire-smoke use,.race-wheels{opacity:0}
+.radio use{stroke:currentColor;stroke-width:5}
+.radio circle{fill:currentColor;filter:drop-shadow(0 0 7px currentColor)}
+.scanning .radio use{animation:signal .65s linear both}
+.scanning .radio .receive use{animation-direction:reverse}
+.scanning .radio .receive{--start:.58s}
+.scanning .radio use:nth-child(1){animation-delay:var(--start,0s)}
+.scanning .radio use:nth-child(2){animation-delay:calc(var(--start,0s) + .16s)}
+.scanning .radio use:nth-child(3){animation-delay:calc(var(--start,0s) + .32s)}
+.scanning .radio circle{animation:expose .86s both}
+.scanning .receive circle{animation-delay:.74s}
+@keyframes signal{
+  0%{opacity:0;transform:scale(.5)}
+  20%,55%{opacity:1}
+  100%{opacity:0;transform:scale(2.7)}
+}
+
+/* Show tread travel on all four tires and spin the two visible hubs in perspective. */
+.treads{stroke:#bbc4cf;stroke-width:12;stroke-linecap:butt;stroke-dasharray:4 10;opacity:.52}
+.scanning .race-wheels{animation:rev 1.34s both}
+.scanning .race-wheels use{animation:wheel-spin 1.34s cubic-bezier(.3,.12,.55,1)}
+.scanning .treads{animation:tire-roll 1.34s cubic-bezier(.3,.12,.55,1)}
+.scanning .tire-smoke use{animation:drift .89s .14s ease-out both}
+.scanning .tire-smoke use:nth-child(2){animation-delay:.41s;--rise:-34px;--drift:124px}
+.scanning .tire-smoke use:nth-child(3){animation-delay:.68s;--rise:-70px;--drift:86px}
+@keyframes rev{0%,100%{opacity:0}10%,83%{opacity:1}}
+@keyframes wheel-spin{to{transform:rotate(-7turn)}}
+@keyframes tire-roll{to{stroke-dashoffset:-392}}
+@keyframes drift{
+  0%{opacity:0;transform:scale(.22)}
+  18%{opacity:.9}
+  100%{opacity:0;transform:translate(var(--drift,108px),var(--rise,-53px)) scale(1.62) rotate(-24deg)}
+}
 #hello{position:absolute;top:-2%;left:64%;z-index:3;background:white;color:var(--accent);border-radius:20px 20px 20px 2px;font-weight:650;font-size:clamp(13px,1.2vw,18px);padding:6px 14px;box-shadow:0 3px 15px #0002;opacity:0;transform:translateY(6px);pointer-events:none;white-space:nowrap;transition:.18s}
 #hello.on{opacity:1;transform:translateY(0)}
 .orbit{position:absolute;z-index:-1;width:97%;height:27%;bottom:2%;left:1.5%;border:1px solid #fff2cdad;border-radius:50%;background:radial-gradient(ellipse,#92320eab 12%,#bb441b55 45%,transparent 71%);box-shadow:0 0 19px #ffe5b530,inset 0 0 18px #ffeec659}

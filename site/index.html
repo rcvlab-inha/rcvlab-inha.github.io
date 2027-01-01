@@ -61,7 +61,7 @@
         </div>
         <div class="art">
           <div class="orbit" aria-hidden="true"></div>
-          <button id="monkey" type="button" aria-label="Say hello to the RCV monkey and activate the sensors" aria-describedby="equipment" title="Say hello!">
+          <button id="monkey" type="button" aria-label="Say hello to the RCV monkey and activate the robots and sensors" aria-describedby="equipment" title="Say hello!">
             <img alt="The RCV monkey holding a miniature autonomous rover" src="assets/monkey.png" width="1254" height="1254" draggable="false">
             <svg class="equipment" viewBox="0 0 1600 1000" aria-hidden="true">
               <defs>
@@ -70,19 +70,46 @@
                 <clipPath id="mobile-robot"><rect width="724" height="724"/></clipPath>
                 <clipPath id="damvi-car"><rect x="724" width="724" height="724"/></clipPath>
                 <clipPath id="rbq-10"><rect x="1448" width="724" height="724"/></clipPath>
-                <clipPath id="service-robot"><path d="M0 0H700V790H520V1024H0Z"/></clipPath>
+                <!-- The two pieces overlap inside the elbow bearing. -->
+                <clipPath id="service-robot"><path d="M0 0H508V276L493 296L471 330L456 370H700V790H520V1024H0Z"/></clipPath>
+                <clipPath id="cube-arm"><path d="M506 70H695V375H430L439 305Q454 291 494 286L506 266Z"/></clipPath>
                 <clipPath id="soccer-robot"><path d="M845 0H1536V766H1267V1024H794V614H905V451H845Z"/></clipPath>
-                <clipPath id="football"><rect x="720" y="451" width="181" height="163"/></clipPath>
+                <clipPath id="football"><circle cx="811" cy="533" r="80"/></clipPath>
                 <clipPath id="camera"><rect x="520" y="845" width="283" height="179"/></clipPath>
                 <clipPath id="scanner"><rect x="1268" y="766" width="260" height="254"/></clipPath>
+                <path id="radio-arc" d="M25 -24Q44 0 25 24"/>
+                <linearGradient id="smoke-fill" x2="0" y2="1">
+                  <stop stop-color="#fffefa"/><stop offset="1" stop-color="#d6d3ce"/>
+                </linearGradient>
+                <path id="puff" fill="url(#smoke-fill)" d="M-26 5C-35 3-33-13-21-13C-19-28 4-30 9-17C23-24 35-6 25 4C28 14 9 19 4 12C-5 22-22 16-26 5Z"/>
+                <g id="rim">
+                  <path d="M0-14V14M-14 0H14M-10-10L10 10M-10 10L10-10" stroke="#636676" stroke-width="4"/>
+                  <circle r="4" fill="#d2d4d8"/>
+                  <path d="M-19 0A19 19 0 0 1 0-19M18 6A19 19 0 0 1 6 18" stroke="#fff" stroke-width="3"/>
+                </g>
               </defs>
               <!-- The two standing robots sit behind the smaller vehicles. -->
-              <use href="#robot-kit" clip-path="url(#service-robot)" transform="translate(220 426) scale(.294)"/>
+              <g transform="translate(220 426) scale(.294)">
+                <use href="#robot-kit" clip-path="url(#service-robot)"/>
+                <use class="cube-lift" href="#robot-kit" clip-path="url(#cube-arm)"/>
+              </g>
               <g transform="translate(888 418) scale(.307)">
                 <use href="#robot-kit" clip-path="url(#soccer-robot)"/>
-                <use href="#robot-kit" clip-path="url(#football)" transform="translate(28 -10)"/>
+                <g transform="translate(28 -10)">
+                  <g class="kick"><use class="ball-spin" href="#robot-kit" clip-path="url(#football)"/></g>
+                </g>
               </g>
               <use href="#vehicle-kit" clip-path="url(#mobile-robot)" transform="translate(5 600) scale(.386)"/>
+              <g class="radio effects" visibility="hidden">
+                <g class="transmit" transform="translate(140 604) rotate(-160)">
+                  <use href="#radio-arc"/><use href="#radio-arc"/><use href="#radio-arc"/>
+                  <circle r="9"/>
+                </g>
+                <g class="receive" transform="translate(157 602) rotate(-20)">
+                  <use href="#radio-arc"/><use href="#radio-arc"/><use href="#radio-arc"/>
+                  <circle r="9"/>
+                </g>
+              </g>
               <g transform="translate(615 599) scale(.45)">
                 <use href="#vehicle-kit" clip-path="url(#rbq-10)"/>
                 <g class="scan-waves" transform="translate(1813 204)">
@@ -100,10 +127,24 @@
                   <ellipse rx="105" ry="22"/><ellipse rx="105" ry="22"/><ellipse rx="105" ry="22"/>
                 </g>
               </g>
+              <!-- Smoke starts behind the tires. The body stays planted as the wheels spin. -->
+              <g class="effects" visibility="hidden">
+                <g class="tire-smoke" transform="translate(710 976) scale(-.76 .76)">
+                  <use href="#puff"/><use href="#puff"/><use href="#puff"/>
+                </g>
+                <g class="tire-smoke" transform="translate(837 999)">
+                  <use href="#puff"/><use href="#puff"/><use href="#puff"/>
+                </g>
+              </g>
               <use href="#vehicle-kit" clip-path="url(#damvi-car)" transform="translate(426 838) scale(.3)"/>
+              <g class="effects race-wheels" visibility="hidden">
+                <path class="treads" d="M717 950Q711 956 711 970M683 980Q675 988 678 1010M829 954Q823 965 828 994M794 984Q786 992 789 1020"/>
+                <g transform="translate(805.5 1008.5) rotate(3) scale(.31 1)"><use href="#rim"/></g>
+                <g transform="translate(842.5 976.5) rotate(4) scale(.29 .93)"><use href="#rim"/></g>
+              </g>
             </svg>
           </button>
-          <span id="equipment" hidden>The RCV monkey holds a toy rover. An RB-Y1 lifts a cube and a Booster K1 kicks a ball. At the monkey’s feet is the RCV-DAMVI race car with a tall red box at the back and a pink front bumper. Nearby are an orange mobile robot with a tall mast, a stereo camera and a LiDAR scanner. The RBQ-10 quadruped carries a camera, LiDAR and a radio with two antennas on its back.</span>
+          <span id="equipment" hidden>The RCV monkey holds a toy rover. An RB-Y1 lifts a blue cube and a Booster K1 juggles a ball. At the monkey’s feet, RCV-DAMVI spins its wheels in a puff of smoke. The orange mobile robot sends and receives radio signals. A stereo camera and a LiDAR scanner light up, along with the sensors on the RBQ-10 quadruped.</span>
           <span aria-live="polite" id="hello"></span>
         </div>
       </div>
