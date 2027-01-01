@@ -59,9 +59,39 @@
         </div>
         <div class="art">
           <div class="orbit" aria-hidden="true"></div>
-          <button id="monkey" type="button" aria-label="Say hello to the RCV monkey" title="Say hello!"><img alt="The RCV monkey holding a miniature autonomous rover" src="assets/monkey.png"></button>
+          <button id="monkey" type="button" aria-label="Say hello to the RCV monkey and activate the sensors" aria-describedby="equipment" title="Say hello!">
+            <img alt="The RCV monkey holding a miniature autonomous rover" src="assets/monkey.png" width="1254" height="1254" draggable="false">
+            <svg class="equipment" viewBox="0 0 1600 1000" aria-hidden="true">
+              <defs>
+                <image id="robot-kit" href="assets/robot-kit.webp" width="1536" height="1024"/>
+                <clipPath id="service-robot"><path d="M0 0H700V790H520V1024H0Z"/></clipPath>
+                <clipPath id="soccer-robot"><path d="M845 0H1536V766H1267V1024H794V614H905V451H845Z"/></clipPath>
+                <clipPath id="football"><rect x="720" y="451" width="181" height="163"/></clipPath>
+                <clipPath id="camera"><rect x="520" y="845" width="283" height="179"/></clipPath>
+                <clipPath id="scanner"><rect x="1268" y="766" width="260" height="254"/></clipPath>
+              </defs>
+              <use href="#robot-kit" clip-path="url(#service-robot)" transform="translate(-45 125) scale(.73)"/>
+              <use href="#robot-kit" clip-path="url(#soccer-robot)" transform="translate(511 117) scale(.728)"/>
+              <use href="#robot-kit" clip-path="url(#football)" transform="translate(592 131) scale(.71)"/>
+              <use href="#robot-kit" clip-path="url(#camera)" transform="translate(-273 -136) scale(1.108)"/>
+              <use href="#robot-kit" clip-path="url(#scanner)" transform="translate(-311 -72) scale(1.04)"/>
+              <g class="scan-waves" transform="translate(1119 854)">
+                <ellipse rx="109" ry="23"/><ellipse rx="109" ry="23"/><ellipse rx="109" ry="23"/>
+              </g>
+              <g class="lens-light"><circle cx="385" cy="893" r="12"/><circle cx="547" cy="881" r="12"/></g>
+            </svg>
+          </button>
+          <span id="equipment" hidden>The RCV monkey holds a miniature rover between an RB-Y1 lifting a cube and a Booster K1 playing soccer. A stereo camera and a LiDAR scanner sit in front.</span>
           <span aria-live="polite" id="hello"></span>
         </div>
+      </div>
+      <div id="monkey-trail" hidden>
+        <button id="walker" type="button" aria-label="Play with the walking RCV monkey">
+          <canvas width="288" height="270" aria-hidden="true"></canvas>
+        </button>
+        <button type="button" id="motion-toggle" aria-label="Pause mascot" title="Pause mascot">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/><path d="m7 5 11 7-11 7z"/></svg>
+        </button>
       </div>
     </section>
     <section class="wrap recent" id="latest-research">
@@ -195,6 +225,7 @@
 <script src="data.js"></script>
 <script src="directory.js"></script>
 <script src="app.js"></script>
+<script src="mascot.js"></script>
 <script id="github-mark-license" type="text/plain">
 GitHub mark from Primer Octicons
 MIT License

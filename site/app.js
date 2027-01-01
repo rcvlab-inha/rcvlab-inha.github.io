@@ -481,13 +481,7 @@ function navigate(event){
 }
 window.addEventListener('hashchange',navigate);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-let greetTimer;
-$('#monkey').addEventListener('click',()=>{
-  const m=$('#monkey'),hello=$('#hello');clearTimeout(greetTimer);
-  m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop');
-  hello.textContent='Hi, RCV!';hello.classList.add('on');
-  greetTimer=setTimeout(()=>{hello.classList.remove('on');hello.textContent='';m.classList.remove('hop')},1900);
-});
+
 // A deterministic field of lidar-like range samples, drawn in CSS pixels.
 function drawScan(){
   const c=$('#lidar'),w=c.clientWidth,h=c.clientHeight;
