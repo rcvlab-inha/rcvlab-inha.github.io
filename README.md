@@ -30,7 +30,7 @@ For press coverage, add one entry per story to `siteContent.news` in `site/data.
 
 Every news entry needs a local `image`, descriptive `alt` text and a `credit`. Add a public HTTPS `creditUrl` when a source is available. Use `assets/news/` for new images or reuse the relevant publication figure. An optional `preview` can point to a smaller copy. Set `illustration` to `true` for a concept drawing. To crop a photo in the list, set `imageFocus` to `center` or `bottom`. Both lists open the full image and its credit when a visitor selects a thumbnail.
 
-The homepage keeps the original monkey and rover in `assets/monkey.png`. The SVG in `site/index.html` positions the RB-Y1, Booster K1, ball, stereo camera and LiDAR from `assets/robot-kit.webp`. The three equal squares of `assets/rcv-vehicles.webp` contain the orange mobile robot, Black DAMVI and the RBQ-10 quadruped, in that order. Keep their clipping regions and sensor effects aligned when replacing either sheet.
+The homepage keeps the original monkey and rover in `assets/monkey.png`. The SVG in `site/index.html` positions the RB-Y1, Booster K1, ball, stereo camera and LiDAR from `assets/robot-kit.webp`. The three equal squares of `assets/rcv-vehicles.webp` contain the orange mobile robot, RCV-DAMVI with its red rear enclosure and pink bumper, and the RBQ-10 quadruped, in that order. Keep their clipping regions and sensor effects aligned when replacing either sheet.
 
 Select either monkey to trigger a reaction. The bottom-right control pauses or resumes the walker. With reduced motion enabled, the walker starts paused. The optional `?view=cover` masthead stays still.
 
