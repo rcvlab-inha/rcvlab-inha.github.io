@@ -420,7 +420,6 @@ function projectRow(project){
     const original=node('p','project-original',project.original);original.lang='ko';body.append(original);
   }
   if(project.summary)body.append(textBlock(project.summary));
-  if(project.href)body.append(localLink(project.href,'Meet the team'));
   row.append(body);
   if(project.image){
     const button=node('button','project-image'),img=node('img');
@@ -470,7 +469,7 @@ document.addEventListener('keydown',e=>{
 });
 $('#to-top').addEventListener('click',e=>{e.preventDefault();window.scrollTo(0,0);$('.brand').focus({preventScroll:true})});
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
-const routeTitles={members:'Members',alumni:'Alumni','partner-labs':'Partner Labs',projects:'Research Projects',formula:'RCV Formula',
+const routeTitles={members:'Members',alumni:'Alumni','partner-labs':'Partner Labs',projects:'Research Projects',teams:'Robot Competition Teams',formula:'RCV Formula',
   publications:'Publications',research:'Research',news:'News',album:'Album',join:'Join Us'};
 function navigate(event){
   const [anchor,options='']=location.hash.slice(1).split('?');
@@ -482,7 +481,7 @@ function navigate(event){
   $('#landing').hidden=!landing;
   for(const panel of $$('#main > section'))panel.hidden=panel.id!==page;
   document.title=(page==='home'?'':routeTitles[page]+' · ')+'RCV Lab · Inha University';
-  const active=page==='formula'?'projects':page;
+  const active=page==='formula'?'teams':page;
   $$('nav [data-nav]').forEach(item=>item.dataset.nav===active?item.setAttribute('aria-current',page===active?'page':'location'):item.removeAttribute('aria-current'));
   if(page==='projects')filterProjects('All');
   if(browse){

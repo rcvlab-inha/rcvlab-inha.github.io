@@ -8,7 +8,7 @@ import shutil
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = {"home", "research", "publications", "members", "alumni", "partner-labs", "projects", "formula", "news", "album", "join"}
+ROUTES = {"home", "research", "publications", "members", "alumni", "partner-labs", "projects", "teams", "formula", "news", "album", "join"}
 IMAGES = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
 MEDIA = IMAGES | {".ico", ".woff2", ".pdf", ".mp4", ".webm"}
 PRIVATE = re.compile(

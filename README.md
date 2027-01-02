@@ -18,7 +18,9 @@ The repository contains the pages, lab directory, publications, images and annou
 
 To add a record, copy a similar object in the appropriate array and edit its fields. Keep the values in JSON format inside each JavaScript declaration. Use double quotes and separate records with commas. Put approved images under `site/assets/` and reference them from the site root, for example `assets/people/name.jpg`. Use HTTPS for external links.
 
-People need a name, group and photo. Profiles link to the publications list when the name matches an author. For projects, choose `Ongoing` or `Completed` and use `YYYY-MM` for optional dates. Project images open at full size. The [RCV Formula](https://rcvlab-inha.github.io/#formula) team introduction and photos are in `site/index.html` and `site/assets/formula/`.
+People need a name, group and photo. Profiles link to the publications list when the name matches an author. For projects, choose `Ongoing` or `Completed` and use `YYYY-MM` for optional dates. Project images open at full size.
+
+Edit [Teams](https://rcvlab-inha.github.io/#teams) and the team links under Join Us in `site/index.html`. [RCV Formula](https://rcvlab-inha.github.io/#formula) has a dedicated page with photos in `site/assets/formula/`. The [@Home](https://inha-united-athome.github.io/Home/) and [Soccer](https://inha-united-soccer.github.io/RoboCup-InhaUnited/) links open the Inha United team sites. Update the LRC status in both sections when the team is ready.
 
 Use `partnerLabs` for [Partner Labs](https://rcvlab-inha.github.io/#partner-labs) in the People menu. Each entry lists the lab name, university (`affiliation`), website (`url`), principal investigator (`pi`), portrait (`photo`) and optional Google Scholar profile (`scholar`). The shared introduction in `site/index.html` describes how the labs collaborate. Keep links to individual papers in Publications.
 
@@ -53,5 +55,7 @@ Open [the local preview](http://127.0.0.1:8000/) and check the affected menus on
 A push to `main` runs the [GitHub Pages workflow](https://github.com/rcvlab-inha/rcvlab-inha.github.io/actions/workflows/pages.yml). You can also run it manually on `main`. Only the validated files in `dist/` are deployed. If validation fails, the last successful site stays live.
 
 ## Credits
+
+The [RoboCup 2026 photo](https://inha-united-athome.github.io/Home/img/robocup2026_4.jpg) shows Inha United’s @Home team with RB-Y1. The striker image is a video still from [Inha United Soccer](https://inha-united-soccer.github.io/RoboCup-InhaUnited/).
 
 The RCV Lab mark, mascot and research illustrations are lab website materials. The site hosts [Pretendard and Pretendard Std Variable v1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9) under the [SIL Open Font License](site/assets/OFL.txt). The browser loads the smaller Std file for Latin text and the full font when Korean characters appear. The GitHub mark is from [Primer Octicons](https://github.com/primer/octicons) under its [MIT license](site/assets/Octicons-MIT.txt).

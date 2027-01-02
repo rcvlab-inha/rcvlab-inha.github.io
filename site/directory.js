@@ -112,15 +112,6 @@ const directory = {
       "image": "assets/projects/neuroran.png"
     },
     {
-      "title": "RCV Formula (F1TENTH)",
-      "original": "RCV Formular (F1Tenth)",
-      "status": "Ongoing",
-      "start": "2024-10",
-      "summary": "The RCV Formula team develops and tests autonomous driving systems on two 1/10-scale race cars, White and Black DAMVI.",
-      "href": "#formula",
-      "image": "assets/formula/damvi.png"
-    },
-    {
       "title": "Forward collision avoidance on Korean AI chips",
       "original": "AI 반도체 응용실증 지원사업-국산 AI 반도체 활용 전방 충돌 방지 시스템 응용 실증",
       "status": "Completed",
