@@ -216,7 +216,14 @@
     <div class="page-title"><div class="wrap"><h1>Robot Competition Teams</h1></div></div>
     <div class="wrap page-content competition-grid">
       <article>
-        <div class="team-photo"><img src="assets/formula/damvi.png" width="1092" height="850" alt="White and Black DAMVI race cars viewed from above" loading="lazy"></div>
+        <div class="team-photo race-preview">
+          <video id="formula-run" width="960" height="540" muted loop playsinline preload="none"
+                 poster="assets/formula/damvi-run.webp" src="assets/formula/damvi-run.mp4"
+                 aria-label="An RCV Formula race car rounds the bends of an indoor track lined with orange barriers."></video>
+          <button type="button" aria-controls="formula-run" aria-label="Play race preview" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8z"/><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+        </div>
         <p class="eyebrow">F1TENTH</p>
         <h2>RCV Formula</h2>
         <p class="summary-text">Our students build autonomous racing systems for White and Black DAMVI, two 1/10-scale cars that navigate the track using LiDAR.</p>

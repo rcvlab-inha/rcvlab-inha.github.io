@@ -424,7 +424,14 @@ a.photo-credit{text-decoration:underline;text-underline-offset:3px}
 .competition-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(18px,2vw,32px)}
 .competition-grid article{position:relative;display:flex;flex-direction:column;align-items:start}
 .team-photo{width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:var(--cream)}
-.team-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.team-photo :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
+.race-preview{position:relative}
+.race-preview video{object-position:left center}
+.race-preview button{position:absolute;z-index:1;right:9px;bottom:9px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#241916b8;color:white;border:1px solid #fffa}
+.race-preview button:hover{background:var(--accent)}
+.race-preview button svg{width:17px;height:17px;stroke-width:3}
+.race-preview button path:first-child{fill:currentColor;stroke:none}
+.race-preview button.playing path:first-child,.race-preview button:not(.playing) path:last-child{display:none}
 .team-mascot{display:grid;place-items:center;background:radial-gradient(circle,#db813a38 1px,transparent 1.3px) 50% 50%/16px 16px,linear-gradient(140deg,#fff7ed,#ffdfb7)}
 .team-mascot img{width:86%;height:100%;min-height:0;object-fit:contain}
 .competition-grid .eyebrow{margin:21px 0 5px;font-size:12px}

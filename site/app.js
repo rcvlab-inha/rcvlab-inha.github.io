@@ -454,6 +454,33 @@ for(const status of projectFilters){
   $('#project-filter').append(button);
 }
 
+// Keep the race clip idle on other pages and remember a manual pause.
+const raceVideo=$('#formula-run');
+if(raceVideo && 'IntersectionObserver' in window){
+  const toggle=$('.race-preview button');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled=!reduced.matches;
+  let visible=false;
+  function updateClip(){
+    if(visible && enabled)raceVideo.play().catch(updateToggle);
+    else raceVideo.pause();
+  }
+  function updateToggle(){
+    toggle.classList.toggle('playing',!raceVideo.paused);
+    toggle.setAttribute('aria-label',raceVideo.paused?'Play race preview':'Pause race preview');
+  }
+  raceVideo.addEventListener('play',updateToggle);
+  raceVideo.addEventListener('pause',updateToggle);
+  raceVideo.addEventListener('error',()=>{toggle.hidden=true});
+  toggle.hidden=!!raceVideo.error;
+  toggle.addEventListener('click',()=>{enabled=raceVideo.paused;updateClip()});
+  reduced.addEventListener?.('change',e=>{enabled=!e.matches;updateClip()});
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    updateClip();
+  }).observe(raceVideo);
+}
+
 const burger=$('#burger'),nav=$('#nav');
 function closeMenu(){burger.setAttribute('aria-expanded','false');nav.classList.remove('open');$('#people').open=false}
 burger.addEventListener('click',()=>{const on=nav.classList.toggle('open');burger.setAttribute('aria-expanded',String(on))});
