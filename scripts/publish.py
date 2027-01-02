@@ -193,9 +193,7 @@ def validate(files):
         if lab.get("scholar"):
             check_link(lab["scholar"], files, page.ids)
         if "paper" in lab:
-            paper = lab["paper"]
-            if not isinstance(paper, dict) or not paper.get("title", "").strip() or not paper.get("url", "").startswith("https://"):
-                raise ValueError("Incomplete partner lab paper")
+            raise ValueError("List individual papers in Publications instead of Partner Labs")
     for project in directory["projects"]:
         if not project.get("title", "").strip() or project.get("status") not in {"Ongoing", "Completed"}:
             raise ValueError("Invalid project title or status")

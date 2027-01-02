@@ -76,12 +76,7 @@ const directory = {
       "affiliation": "Inha University",
       "url": "https://sites.google.com/view/swko/home",
       "pi": "Seung-Woo Ko",
-      "photo": "assets/people/seung-woo-ko.png",
-      "summary": "Prof. Ko and Prof. Inwook Shim of RCV Lab studied how robots can share sensor data over V2X links to build a common map, even when bandwidth is limited.",
-      "paper": {
-        "title": "Multi-robot SLAM",
-        "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12738209"
-      }
+      "photo": "assets/people/seung-woo-ko.png"
     },
     {
       "name": "SPARO Lab",
@@ -89,12 +84,7 @@ const directory = {
       "url": "https://sparolab.github.io/",
       "pi": "Younggun Cho",
       "photo": "assets/people/younggun-cho.png",
-      "scholar": "https://scholar.google.com/citations?user=W5MOKWIAAAAJ&hl=en",
-      "summary": "Prof. Cho and Prof. Inwook Shim of RCV Lab combined camera and inertial data with ultra-wideband ranging to track a robot’s position.",
-      "paper": {
-        "title": "UWB SLAM",
-        "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12313362"
-      }
+      "scholar": "https://scholar.google.com/citations?user=W5MOKWIAAAAJ&hl=en"
     },
     {
       "name": "XPerDyn Lab",
@@ -102,12 +92,7 @@ const directory = {
       "url": "https://parkjiil.github.io/experdyn-lab/index.html",
       "pi": "Ji-il Park",
       "photo": "assets/people/ji-il-park.png",
-      "scholar": "https://scholar.google.com/citations?user=ce-k-w8AAAAJ&hl=en",
-      "summary": "Prof. Park and Prof. Inwook Shim of RCV Lab developed LIORNet for autonomous driving in snowy weather. It filters out reflections from falling snow in LiDAR scans.",
-      "paper": {
-        "title": "LIORNet",
-        "url": "https://arxiv.org/abs/2603.19936"
-      }
+      "scholar": "https://scholar.google.com/citations?user=ce-k-w8AAAAJ&hl=en"
     }
   ],
   "projects": [

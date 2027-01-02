@@ -20,7 +20,7 @@ To add a record, copy a similar object in the appropriate array and edit its fie
 
 People need a name, group and photo. Profiles link to the publications list when the name matches an author. For projects, choose `Ongoing` or `Completed` and use `YYYY-MM` for optional dates. Project images open at full size. The [RCV Formula](https://rcvlab-inha.github.io/#formula) team introduction and photos are in `site/index.html` and `site/assets/formula/`.
 
-Use `partnerLabs` for [Partner Labs](https://rcvlab-inha.github.io/#partner-labs) in the People menu. Each entry lists the lab name, university (`affiliation`), website (`url`), principal investigator (`pi`) and portrait (`photo`). Optional fields include `scholar`, a short collaboration `summary` and a joint `paper` with a title and URL.
+Use `partnerLabs` for [Partner Labs](https://rcvlab-inha.github.io/#partner-labs) in the People menu. Each entry lists the lab name, university (`affiliation`), website (`url`), principal investigator (`pi`), portrait (`photo`) and optional Google Scholar profile (`scholar`). The shared introduction in `site/index.html` describes how the labs collaborate. Keep links to individual papers in Publications.
 
 For every publication, set `image` to the local figure and `alt` to a short description of what it shows. An optional `preview` in `assets/papers/thumbs/` keeps the list fast on mobile. Use the same uncropped figure for both sizes. Selecting a figure opens the full image, and the arrows follow the current search results.
 

@@ -392,16 +392,13 @@ function partnerLab(lab){
   const lead=node('p','lab-lead','Prof. '+lab.pi);
   lead.append(node('span','','Principal Investigator'));
   info.append(node('p','eyebrow',lab.affiliation),node('h2','',lab.name),lead);
-  const details=node('div','lab-details'),links=node('div','person-links');
-  if(lab.summary)details.append(textBlock(lab.summary));
+  const links=node('div','person-links');
   const resources=[[lab.url,'Lab website'],[lab.scholar,'Google Scholar']];
-  if(lab.paper)resources.push([lab.paper.url,lab.paper.title+' paper']);
   for(const [url,label] of resources){
     const anchor=detailLink(url,label);
     if(anchor)links.append(anchor);
   }
-  details.append(links);
-  card.append(portrait,info,details);
+  card.append(portrait,info,links);
   return card;
 }
 for(const lab of directory.partnerLabs||[])$('#partners')?.append(partnerLab(lab));

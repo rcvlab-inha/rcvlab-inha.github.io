@@ -101,8 +101,7 @@ class StaticSiteTests(unittest.TestCase):
 
     def test_partner_labs(self):
         lab = {"name":"Lab", "pi":"Test", "photo":"assets/face.jpg",
-               "affiliation":"University", "url":"https://example.org/lab",
-               "paper":{"title":"Paper","url":"https://example.org/paper"}}
+               "affiliation":"University", "url":"https://example.org/lab"}
 
         def check(labs):
             data = {"members":[], "alumni":[], "partnerLabs":labs, "projects":[]}
@@ -110,8 +109,11 @@ class StaticSiteTests(unittest.TestCase):
             publish.build(self.site, self.dist)
 
         check([lab])
+        check([{**lab, "scholar":"https://scholar.google.com/citations?user=example"}])
+        with self.assertRaisesRegex(ValueError, "Publications"):
+            check([{**lab, "paper":{"title":"Paper","url":"https://example.org/paper"}}])
         for labs in ([lab,lab], [{**lab, "pi":""}], [{**lab, "photo":"assets/missing.png"}],
-                     [{**lab, "url":"#alumni"}], [{**lab, "paper":{"title":"No link"}}]):
+                     [{**lab, "url":"#alumni"}], [{**lab, "scholar":"http://example.org"}]):
             with self.subTest(labs=labs), self.assertRaises(ValueError):
                 check(labs)
 
