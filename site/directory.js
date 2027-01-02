@@ -76,7 +76,8 @@ const directory = {
       "affiliation": "Inha University",
       "url": "https://sites.google.com/view/swko/home",
       "pi": "Seung-Woo Ko",
-      "photo": "assets/people/seung-woo-ko.png"
+      "photo": "assets/people/seung-woo-ko.png",
+      "scholar": "https://scholar.google.com/citations?user=VgbALcoAAAAJ&hl=en"
     },
     {
       "name": "SPARO Lab",
