@@ -72,6 +72,31 @@ const directory = {
   ],
   "partnerLabs": [
     {
+      "name": "Smart Wireless Laboratory",
+      "affiliation": "Inha University",
+      "url": "https://sites.google.com/view/swko/home",
+      "pi": "Seung-Woo Ko",
+      "photo": "assets/people/seung-woo-ko.png",
+      "summary": "Prof. Ko and Prof. Inwook Shim of RCV Lab studied how robots can share sensor data over V2X links to build a common map, even when bandwidth is limited.",
+      "paper": {
+        "title": "Multi-robot SLAM",
+        "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12738209"
+      }
+    },
+    {
+      "name": "SPARO Lab",
+      "affiliation": "Inha University",
+      "url": "https://sparolab.github.io/",
+      "pi": "Younggun Cho",
+      "photo": "assets/people/younggun-cho.png",
+      "scholar": "https://scholar.google.com/citations?user=W5MOKWIAAAAJ&hl=en",
+      "summary": "Prof. Cho and Prof. Inwook Shim of RCV Lab combined camera and inertial data with ultra-wideband ranging to track a robot’s position.",
+      "paper": {
+        "title": "UWB SLAM",
+        "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12313362"
+      }
+    },
+    {
       "name": "XPerDyn Lab",
       "affiliation": "Kangwon National University",
       "url": "https://parkjiil.github.io/experdyn-lab/index.html",
